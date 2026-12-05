@@ -2,38 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("/fonts/CormorantGaramond-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("/fonts/CormorantGaramond-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("/fonts/CormorantGaramond-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Netflix Sans";
-  src: url("/fonts/NetflixSans-Rg.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 @keyframes card-reveal {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -56,22 +24,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-@font-face {
-  font-family: "Netflix Sans";
-  src: url("/fonts/NetflixSans-Md.ttf") format("truetype");
-  font-weight: 500 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Netflix Sans";
-  src: url("/fonts/NetflixSans-MdIt.ttf") format("truetype");
-  font-weight: 500 700;
-  font-style: italic;
-  font-display: swap;
 }
 
 /* ── Leaflet stand-map label overrides ── */
@@ -138,8 +90,6 @@ html {
 
 :root {
   /* Typography */
-  --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Netflix Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
 
   /* Amata premium red-and-black palette */
@@ -200,7 +150,7 @@ html {
 body {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: var(--font-body);
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
@@ -210,16 +160,17 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-heading);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
-/* Display headings — Instrument Sans throughout the Amata brand system */
+/* Display headings — Cormorant Garamond serif, public marketing pages only */
 h1.display,
 .display-title {
-  font-family: var(--font-heading);
-  font-weight: 700;
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
@@ -287,6 +238,14 @@ th {
 }
 
 @layer components {
+  .card-surface {
+    @apply rounded-2xl border border-[#1a1515]/10 bg-white shadow-[0_1px_2px_rgba(26,21,21,.04),0_8px_24px_-12px_rgba(26,21,21,.12)];
+  }
+
+  .card-interactive {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-brand-red/30 hover:shadow-[0_2px_4px_rgba(26,21,21,.05),0_18px_40px_-16px_rgba(26,21,21,.22)] focus-within:ring-2 focus-within:ring-brand-red/40;
+  }
+
   .premium-panel {
     border-radius: 12px;
     border: 1px solid hsl(var(--border) / 0.7);
@@ -475,4 +434,15 @@ th {
   .animate-slide-up {
     animation: toast-slide-up 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+}
+
+/* Tailwind preflight sets img { max-width: 100% }, which breaks Leaflet tile sizing and shows seams. */
+.leaflet-container img,
+.leaflet-container .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-container {
+  font: inherit;
 }

@@ -34,9 +34,9 @@ export default function RootError({
     <div className="flex min-h-[80vh] items-center justify-center px-4">
       <div className="max-w-md text-center">
         <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-red-50">
-          <AlertTriangle className="size-8 text-red-500" />
+          <AlertTriangle className="size-8 text-brand-red" />
         </span>
-        <h1 className="mt-6 text-2xl font-semibold">Something went wrong</h1>
+        <h1 className="mt-6 text-2xl font-semibold">Something Went Wrong</h1>
         <p className="mt-3 text-muted-foreground">
           An unexpected error occurred. Our team has been notified.
           {error.digest && (

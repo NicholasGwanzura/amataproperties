@@ -30,7 +30,7 @@ const sections = [
   },
   {
     title: "6. Your Rights",
-    body: "You have the right to access, correct, or request deletion of your personal data held by Amata Properties. To exercise these rights, please contact us at enquiries@amataproperties.co.zw.",
+    body: "You have the right to access, correct, or request deletion of your personal data held by Amata Properties. To exercise these rights, please contact us at admin@amataproperties.co.zw.",
   },
   {
     title: "7. Cookies",
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
     <main className="mx-auto max-w-3xl px-4 py-16">
       <div className="mb-10">
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">Legal</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Privacy Policy</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           Last updated: June 2026 · Amata Properties Private Limited
         </p>

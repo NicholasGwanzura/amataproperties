@@ -62,7 +62,7 @@ export function StandsExplorer({ stands, largeThreshold }: { stands: StandRow[];
         </div>
         <label className="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:checked]:text-primary">
           <input type="checkbox" checked={largeOnly} onChange={(e) => setLargeOnly(e.target.checked)} className="size-4" />
-          <Maximize2 className="size-4" /> Large stands only
+          <Maximize2 className="size-4" /> Large Stands Only
         </label>
         <div className="flex items-center gap-1 text-sm">
           <span className="text-muted-foreground">Sort:</span>
@@ -108,7 +108,7 @@ export function StandsExplorer({ stands, largeThreshold }: { stands: StandRow[];
                       <span className="flex items-center gap-2">
                         {s.standNumber}
                         {isLarge && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
                             <Maximize2 className="size-3" /> Large
                           </span>
                         )}
@@ -137,7 +137,7 @@ export function StandsExplorer({ stands, largeThreshold }: { stands: StandRow[];
             ) : (
               <tr>
                 <td colSpan={5} className="px-4 py-8 text-center text-sm text-muted-foreground">
-                  No stands match your search.
+                  No Stands Match Your Search.
                 </td>
               </tr>
             )}

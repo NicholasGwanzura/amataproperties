@@ -24,7 +24,7 @@ export default function LoginPage() {
             </span>
             <span className="flex flex-col leading-none">
               <span className="text-sm font-semibold tracking-tight text-white">Amata</span>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-white">Zimbabwe</span>
+              <span className="text-[11px] font-medium uppercase tracking-widest text-white">Zimbabwe</span>
             </span>
           </div>
         </div>
@@ -40,11 +40,11 @@ export default function LoginPage() {
             </span>
             <span className="flex flex-col leading-none">
               <span className="text-sm font-semibold tracking-tight">Amata</span>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">Zimbabwe</span>
+              <span className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">Zimbabwe</span>
             </span>
           </div>
 
-          <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Welcome Back</h1>
           <p className="mt-1 text-[14px] text-muted-foreground">Sign in to your workspace</p>
 
           <div className="mt-7">
@@ -54,7 +54,7 @@ export default function LoginPage() {
           <p className="mt-6 text-center text-xs text-muted-foreground">
             New client?{" "}
             <Link href="/forgot-password" className="font-semibold text-primary hover:underline">
-              Set or reset your password
+              Set or Reset Your Password
             </Link>
           </p>
         </div>

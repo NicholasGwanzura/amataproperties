@@ -119,23 +119,23 @@ export default async function AdminDevelopmentsPage({
 
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Total Value</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Total Value</p>
                     <p className="kpi-number mt-0.5 font-semibold">{money(kpi.totalValue)}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Occupancy</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Occupancy</p>
                     <p className="kpi-number mt-0.5 font-semibold">{percent(kpi.occupancyPct / 100)}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Sales Progress</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Sales Progress</p>
                     <p className="kpi-number mt-0.5 font-semibold">{percent(kpi.salesProgressPct / 100)}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Outstanding</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Outstanding</p>
                     <p className="kpi-number mt-0.5 font-semibold text-amber-700">{money(kpi.outstandingInstallments)}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Reserved Value</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Reserved Value</p>
                     <p className="kpi-number mt-0.5 font-semibold text-blue-700">{money(kpi.reservedValue)}</p>
                   </div>
                 </div>

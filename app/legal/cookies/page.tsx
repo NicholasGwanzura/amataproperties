@@ -12,7 +12,7 @@ export default function CookiesPage() {
     <main className="mx-auto max-w-3xl px-4 py-16">
       <div className="mb-10">
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">Legal</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Cookie Policy</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Cookie Policy</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           Last updated: June 2026 · Amata Properties Private Limited
         </p>
@@ -20,7 +20,7 @@ export default function CookiesPage() {
 
       <div className="space-y-8">
         <section>
-          <h2 className="text-lg font-semibold">What are cookies?</h2>
+          <h2 className="text-lg font-semibold">What Are Cookies?</h2>
           <p className="mt-2 text-[15px] leading-7 text-muted-foreground">
             Cookies are small text files stored on your device when you visit a website. They are
             widely used to make websites work, improve performance, and provide information to site
@@ -29,7 +29,7 @@ export default function CookiesPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold">How we use cookies</h2>
+          <h2 className="text-lg font-semibold">How We Use Cookies</h2>
           <p className="mt-2 text-[15px] leading-7 text-muted-foreground">
             Amata Properties uses only essential session cookies required for the client portal to
             function. These cookies:
@@ -51,7 +51,7 @@ export default function CookiesPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold">Cookies we do NOT use</h2>
+          <h2 className="text-lg font-semibold">Cookies We Do NOT Use</h2>
           <p className="mt-2 text-[15px] leading-7 text-muted-foreground">
             We do not use advertising cookies, third-party tracking cookies, analytics cookies, or
             any cookies that profile your browsing behaviour across other websites.
@@ -59,7 +59,7 @@ export default function CookiesPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold">Managing cookies</h2>
+          <h2 className="text-lg font-semibold">Managing Cookies</h2>
           <p className="mt-2 text-[15px] leading-7 text-muted-foreground">
             You can control cookies through your browser settings. Note that disabling session
             cookies will prevent you from logging in to the client portal. For most browsers,

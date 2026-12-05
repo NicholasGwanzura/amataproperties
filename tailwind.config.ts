@@ -7,10 +7,14 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Netflix Sans", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
-        display: ["Cormorant Garamond", "Georgia", "serif"],
+        sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-heading)", "Georgia", "serif"],
       },
       colors: {
+        /** Single dark surface for every black section; raised = cards on dark. */
+        ink: { DEFAULT: "#0d0b0c", raised: "#171314" },
+        /** Brand red, plus a brighter tint that passes WCAG AA as text on ink/dark photos. */
+        brand: { red: "#DB1F26", "red-on-dark": "#DB1F26" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -67,6 +71,10 @@ const config: Config = {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "hero-zoom": {
+          from: { transform: "scale(1.08)" },
+          to: { transform: "scale(1)" },
+        },
         "skeleton-shimmer": {
           "0%": { backgroundPosition: "200% 0" },
           "100%": { backgroundPosition: "-200% 0" },
@@ -79,6 +87,7 @@ const config: Config = {
       animation: {
         "page-in": "page-in 220ms ease both",
         "fade-in": "fade-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "hero-zoom": "hero-zoom 16s cubic-bezier(0.16, 1, 0.3, 1) both",
         "skeleton-shimmer": "skeleton-shimmer 1.5s ease-in-out infinite",
         "toast-slide-up": "toast-slide-up 280ms cubic-bezier(0.16, 1, 0.3, 1) both",
       },

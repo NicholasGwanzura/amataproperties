@@ -9,7 +9,7 @@
 
 /** Default hero image shown on the homepage when no marketing image is configured */
 export const PROPERTY_HERO_IMAGE =
-  "/amata-hero.png";
+  "/amata-hero.jpg";
 
 /** Path to the logo asset in /public (used in headers, footers, PDFs) */
 export const LOGO_PATH = "/amata-mark.svg";

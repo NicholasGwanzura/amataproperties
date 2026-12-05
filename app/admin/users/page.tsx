@@ -30,7 +30,7 @@ export default async function AdminUsersPage() {
       <div className="mt-6 grid gap-4 sm:grid-cols-4 lg:grid-cols-7">
         {ROLES.map((r) => (
           <div key={r} className="premium-panel p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{r.replace("_", " ")}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{r.replace("_", " ")}</p>
             <p className="kpi-number mt-1.5 text-2xl font-semibold">{byRole[r] ?? 0}</p>
           </div>
         ))}

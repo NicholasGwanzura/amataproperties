@@ -23,13 +23,13 @@ export const company = {
   tagline: "Connecting You to Prime Property Opportunities",
 
   /** Primary contact email */
-  email: "enquiries@amataproperties.co.zw",
+  email: "admin@amataproperties.co.zw",
 
   /** Accounts / finance department email */
   accountsEmail: "admin@amataproperties.co.zw",
 
   /** Info / general enquiries */
-  infoEmail: "enquiries@amataproperties.co.zw",
+  infoEmail: "admin@amataproperties.co.zw",
 
   /** Sales phone lines */
   phone1: "+263 790 054 017",
@@ -52,7 +52,7 @@ export const company = {
   whatsapp: "263790054017",
 
   /** Physical address */
-  address: "50 Greendale Avenue, Greendale, Harare, Zimbabwe",
+  address: "The LookOut Estate, 50 Greendale Avenue, Greendale, Harare, Zimbabwe",
 
   /** Google Maps link for the office */
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=50+Greendale+Avenue%2C+Greendale%2C+Harare%2C+Zimbabwe",
@@ -61,7 +61,7 @@ export const company = {
   social: {
     instagram: "",
     linkedin: "",
-    facebook: "",
+    facebook: "https://www.facebook.com/amataproperties.zw",
   },
 
   /** Country of operation */

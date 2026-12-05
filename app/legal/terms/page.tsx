@@ -38,7 +38,7 @@ const sections = [
   },
   {
     title: "8. Contact",
-    body: "For questions about these Terms of Service, please contact us at enquiries@amataproperties.co.zw or visit Amata Properties Private Limited at 50 Greendale Avenue, Greendale, Harare, Zimbabwe.",
+    body: "For questions about these Terms of Service, please contact us at admin@amataproperties.co.zw or visit Amata Properties Private Limited at The LookOut Estate, 50 Greendale Avenue, Greendale, Harare, Zimbabwe.",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function TermsPage() {
     <main className="mx-auto max-w-3xl px-4 py-16">
       <div className="mb-10">
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">Legal</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Terms of Service</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Terms of Service</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           Last updated: June 2026 · Amata Properties Private Limited
         </p>

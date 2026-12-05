@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+import { app } from "@/config";
 
 export async function GET() {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://amataproperties.co.zw";
+  const baseUrl = app.url;
 
   const manifest = {
     name: "Amata Properties",

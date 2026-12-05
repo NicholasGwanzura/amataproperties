@@ -41,7 +41,7 @@ export function SearchFilters({
 
   // Plain GET form: filtering happens on the server, so it works without JavaScript.
   return (
-    <form action="/developments" method="get" role="search" className="premium-panel grid gap-3 p-3 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto]">
+    <form action="/developments" method="get" role="search" className="grid gap-3 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto]">
       <label className="flex items-center gap-2 rounded-lg border bg-background px-3 md:col-span-2 lg:col-span-1">
         <Search className="size-4 shrink-0 text-muted-foreground" />
         <span className="sr-only">Search</span>
@@ -53,20 +53,20 @@ export function SearchFilters({
         />
       </label>
       <select name="location" defaultValue={values.location ?? ""} aria-label="Location">
-        <option value="">All locations</option>
+        <option value="">All Locations</option>
         {locations.map((location) => <option key={location} value={location}>{location}</option>)}
       </select>
       <select name="price" defaultValue={values.price ?? ""} aria-label="Starting price">
-        <option value="">Any price</option>
+        <option value="">Any Price</option>
         {PRICE_BUCKETS.map((bucket) => <option key={bucket.value} value={bucket.value}>{bucket.label}</option>)}
       </select>
       <select name="size" defaultValue={values.size ?? ""} aria-label="Stand size">
-        <option value="">Any size</option>
+        <option value="">Any Size</option>
         {SIZE_BUCKETS.map((bucket) => <option key={bucket.value} value={bucket.value}>{bucket.label}</option>)}
       </select>
       <select name="terms" defaultValue={values.terms ?? ""} aria-label="Payment terms">
-        <option value="">Any terms</option>
-        {terms.map((months) => <option key={months} value={String(months)}>{months} months</option>)}
+        <option value="">Any Terms</option>
+        {terms.map((months) => <option key={months} value={String(months)}>{months} Months</option>)}
       </select>
       <div className="flex gap-2 md:col-span-2 lg:col-span-1">
         <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:opacity-95">

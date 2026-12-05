@@ -112,19 +112,19 @@ function SaleSection({ sale }: { sale: ClientWithRecords["sales"][number] }) {
           {/* Sale KPIs */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase text-muted-foreground">Purchase Price</p>
+              <p className="text-[11px] font-semibold uppercase text-muted-foreground">Purchase Price</p>
               <p className="kpi-number mt-0.5 font-semibold">{money(finance.purchasePrice)}</p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase text-muted-foreground">Total Paid</p>
+              <p className="text-[11px] font-semibold uppercase text-muted-foreground">Total Paid</p>
               <p className="kpi-number mt-0.5 font-semibold text-emerald-700">{money(totalPaid)}</p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase text-muted-foreground">Outstanding</p>
+              <p className="text-[11px] font-semibold uppercase text-muted-foreground">Outstanding</p>
               <p className="kpi-number mt-0.5 font-semibold text-amber-700">{money(finance.outstanding)}</p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase text-muted-foreground">Progress</p>
+              <p className="text-[11px] font-semibold uppercase text-muted-foreground">Progress</p>
               <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} />
               </div>
@@ -180,7 +180,7 @@ function SaleSection({ sale }: { sale: ClientWithRecords["sales"][number] }) {
                       <td className="px-3 py-2 text-muted-foreground">{p.method}</td>
                       <td className="kpi-number px-3 py-2 font-semibold">{money(parseFloat(p.amount))}</td>
                       <td className="px-3 py-2">
-                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           p.status === "VERIFIED" ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"
                         }`}>
                           {p.status}
@@ -193,7 +193,7 @@ function SaleSection({ sale }: { sale: ClientWithRecords["sales"][number] }) {
                               href={`/api/client/receipt/${p.id}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded border px-2 py-1 text-[10px] font-semibold text-primary transition hover:bg-primary/5"
+                              className="inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-semibold text-primary transition hover:bg-primary/5"
                             >
                               <Receipt className="size-3" /> PDF
                             </a>
@@ -280,7 +280,7 @@ export function ClientDirectory({ clients }: { clients: ClientWithRecords[] }) {
                     <div>
                       <div className="flex items-center gap-2">
                         <p className="text-lg font-semibold">{client.name}</p>
-                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${kycColors[client.kycStatus] ?? ""}`}>
+                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${kycColors[client.kycStatus] ?? ""}`}>
                           {client.kycStatus.replace("_", " ")}
                         </span>
                       </div>
@@ -308,13 +308,13 @@ export function ClientDirectory({ clients }: { clients: ClientWithRecords[] }) {
                     {/* Client info */}
                     <div className="grid gap-4 px-5 py-4 sm:grid-cols-3 border-b bg-muted/20">
                       <div>
-                        <p className="text-[10px] font-semibold uppercase text-muted-foreground">Contact</p>
+                        <p className="text-[11px] font-semibold uppercase text-muted-foreground">Contact</p>
                         <p className="mt-0.5 text-sm font-semibold">{client.email}</p>
                         <p className="text-sm">{client.phone}</p>
                         {client.address && <p className="text-xs text-muted-foreground">{client.address}</p>}
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase text-muted-foreground">Identity</p>
+                        <p className="text-[11px] font-semibold uppercase text-muted-foreground">Identity</p>
                         <p className="mt-0.5 text-sm font-semibold">ID: {client.nationalId}</p>
                         {client.nationality && <p className="text-sm">{client.nationality}</p>}
                         {client.dateOfBirth && (
@@ -324,7 +324,7 @@ export function ClientDirectory({ clients }: { clients: ClientWithRecords[] }) {
                         )}
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase text-muted-foreground">Employment</p>
+                        <p className="text-[11px] font-semibold uppercase text-muted-foreground">Employment</p>
                         {client.occupation && <p className="mt-0.5 text-sm">{client.occupation}</p>}
                         {client.employer && <p className="text-sm text-muted-foreground">{client.employer}</p>}
                         {client.nextOfKin && (

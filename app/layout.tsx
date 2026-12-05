@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/instrument-sans/400.css";
-import "@fontsource/instrument-sans/500.css";
-import "@fontsource/instrument-sans/600.css";
-import "@fontsource/instrument-sans/700.css";
 import { FooterWrapper } from "@/components/footer-wrapper";
 import { AppHeader } from "@/components/app-header";
 import { ToastProvider } from "@/components/toast";
+import { Analytics } from "@/components/analytics";
 import { WhatsAppBubble } from "@/components/whatsapp-bubble";
 import { app, appUrl, company } from "@/config";
+import { fontBody, fontHeading } from "./fonts";
 import "./globals.css";
 
 const DESCRIPTION =
@@ -20,7 +18,7 @@ export const metadata: Metadata = {
     template: `%s | ${company.shortName}`,
   },
   description: DESCRIPTION,
-  keywords: ["Zimbabwe property", "residential stands for sale", "Harare property", "residential developments", "property marketing", "property advisory"],
+  keywords: ["Zimbabwe property", "residential stands for sale", "land for sale Zimbabwe", "Harare property", "houses for sale Harare", "commercial property Zimbabwe", "industrial property Harare", "property investment Zimbabwe", "property marketing"],
   authors: [{ name: company.name }],
   creator: company.name,
   publisher: company.name,
@@ -50,9 +48,11 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg",
   },
   manifest: "/manifest",
-  alternates: { canonical: app.url },
   appleWebApp: { capable: true, title: company.shortName, statusBarStyle: "default" },
   other: { "mobile-web-app-capable": "yes" },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -95,7 +95,7 @@ if ("serviceWorker" in navigator) {
 `;
 
   return (
-    <html lang="en">
+    <html lang="en-ZW" className={`${fontBody.variable} ${fontHeading.variable}`}>
       <body className="font-sans antialiased">
         {/* Register service worker */}
         <script
@@ -108,6 +108,7 @@ if ("serviceWorker" in navigator) {
           {children}
           <FooterWrapper />
           <WhatsAppBubble />
+          <Analytics />
         </ToastProvider>
       </body>
     </html>

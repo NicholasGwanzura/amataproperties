@@ -203,7 +203,7 @@ export function DashboardSidebar({
             </span>
           ) : (
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">
+              <p className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
                 {role}
               </p>
               <p className="mt-0.5 truncate text-sm font-semibold text-foreground">{title}</p>
@@ -238,7 +238,7 @@ export function DashboardSidebar({
                 <item.icon className="size-4 shrink-0" />
                 {/* Badge dot on icon when collapsed */}
                 {collapsed && badges[item.href] ? (
-                  <span className="absolute -right-1 -top-1 flex min-w-[14px] items-center justify-center rounded-full bg-red-500 px-1 py-px text-[8px] font-semibold leading-tight text-white ring-1 ring-card">
+                  <span className="absolute -right-1 -top-1 flex min-w-[14px] items-center justify-center rounded-full bg-red-500 px-1 py-px text-[10px] font-semibold leading-tight text-white ring-1 ring-card">
                     {badges[item.href] > 99 ? "99+" : badges[item.href]}
                   </span>
                 ) : null}
@@ -254,7 +254,7 @@ export function DashboardSidebar({
                 {item.label}
                 {/* Badge number next to label when expanded */}
                 {!collapsed && badges[item.href] ? (
-                  <span className="flex min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1.5 py-px text-[10px] font-semibold leading-tight text-white">
+                  <span className="flex min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1.5 py-px text-[11px] font-semibold leading-tight text-white">
                     {badges[item.href] > 99 ? "99+" : badges[item.href]}
                   </span>
                 ) : null}
@@ -265,7 +265,7 @@ export function DashboardSidebar({
                 <span className="absolute left-full ml-2 z-50 hidden rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background shadow-lg group-hover:block whitespace-nowrap">
                   {item.label}
                   {badges[item.href] ? (
-                    <span className="ml-2 rounded-full bg-red-500 px-1.5 py-px text-[10px] font-semibold text-white">
+                    <span className="ml-2 rounded-full bg-red-500 px-1.5 py-px text-[11px] font-semibold text-white">
                       {badges[item.href] > 99 ? "99+" : badges[item.href]}
                     </span>
                   ) : null}
@@ -309,7 +309,7 @@ export function DashboardSidebar({
             key={item.href}
             href={item.href}
             className={cn(
-              "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[10px] font-semibold transition",
+              "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold transition",
               isActive(item.href)
                 ? "text-primary"
                 : "text-muted-foreground hover:text-foreground",
@@ -318,7 +318,7 @@ export function DashboardSidebar({
             <span className="relative">
               <item.icon className={cn("size-5 transition", isActive(item.href) && "scale-110")} />
               {badges[item.href] ? (
-                <span className="absolute -right-1.5 -top-1.5 flex min-w-[14px] items-center justify-center rounded-full bg-red-500 px-1 py-px text-[8px] font-semibold leading-tight text-white ring-1 ring-card">
+                <span className="absolute -right-1.5 -top-1.5 flex min-w-[14px] items-center justify-center rounded-full bg-red-500 px-1 py-px text-[10px] font-semibold leading-tight text-white ring-1 ring-card">
                   {badges[item.href] > 99 ? "99+" : badges[item.href]}
                 </span>
               ) : null}

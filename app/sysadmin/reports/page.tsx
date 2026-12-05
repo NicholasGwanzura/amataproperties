@@ -105,7 +105,7 @@ export default async function SysadminReportsPage() {
           .sort((a, b) => b[1] - a[1])
           .map(([role, count]) => (
             <div key={role} className="premium-panel p-4">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">{role.replace("_", " ")}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{role.replace("_", " ")}</p>
               <p className="mt-1 text-2xl font-semibold kpi-number">{count}</p>
             </div>
           ))}
@@ -148,7 +148,7 @@ export default async function SysadminReportsPage() {
                 </>
               ) : (
                 <>
-                  <span className="rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="rounded border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {r.format}
                   </span>
                   <a

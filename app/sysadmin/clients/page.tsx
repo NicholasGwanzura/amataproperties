@@ -161,7 +161,7 @@ export default async function SysadminClientsPage() {
                             Balance: {money(parseFloat(s.outstandingBalance))}
                           </span>
                           <span
-                            className={`ml-auto inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            className={`ml-auto inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                               s.status === "ACTIVE"
                                 ? "bg-emerald-50 text-emerald-700"
                                 : s.status === "PAID_OFF"
@@ -199,11 +199,11 @@ export default async function SysadminClientsPage() {
                                 {money(parseFloat(p.amount))}
                               </span>
                               <span className="text-muted-foreground">{p.method}</span>
-                              <span className="font-mono text-muted-foreground/60 text-[10px]">
+                              <span className="font-mono text-muted-foreground/60 text-[11px]">
                                 {p.reference}
                               </span>
                               <span
-                                className={`ml-auto rounded-full px-1.5 py-px text-[9px] font-semibold ${
+                                className={`ml-auto rounded-full px-1.5 py-px text-[10px] font-semibold ${
                                   p.status === "VERIFIED"
                                     ? "bg-emerald-50 text-emerald-700"
                                     : p.status === "FAILED"

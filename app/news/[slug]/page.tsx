@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, User, ArrowLeft } from "lucide-react";
+import { appUrl } from "@/config";
 import { db } from "@/lib/db/index";
 import { blogPosts } from "@/lib/db/schema";
 import { and, eq } from "drizzle-orm";
@@ -25,9 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: appUrl(`/news/${post.slug}`) },
+    robots: { index: false, follow: true },
     openGraph: {
       type: "article",
-      url: `/news/${post.slug}`,
+      url: appUrl(`/news/${post.slug}`),
       title: `${post.title} | Amata`,
       description: post.excerpt,
       images: [ogImage],
@@ -69,7 +72,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       )}
 
       <div className="mb-2 text-sm font-semibold uppercase tracking-[0.08em] text-primary">News & Updates</div>
-      <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{post.title}</h1>
+      <h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{post.title}</h1>
 
       <div className="mt-4 flex flex-wrap items-center gap-4 border-b pb-6 text-sm text-muted-foreground">
         <span className="flex items-center gap-1.5">

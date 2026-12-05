@@ -137,7 +137,7 @@ export default async function CeoReportsPage() {
                 </>
               ) : (
                 <>
-                  <span className="rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="rounded border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {r.format}
                   </span>
                   <a

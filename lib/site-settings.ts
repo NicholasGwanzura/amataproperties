@@ -21,7 +21,7 @@ export type AdminSettings = {
 export const DEFAULT_ADMIN_SETTINGS: AdminSettings = {
   companyName: "Amata Properties",
   registrationNumber: "",
-  primaryContactEmail: "enquiries@amataproperties.co.zw",
+  primaryContactEmail: "admin@amataproperties.co.zw",
   phone: "+263 78 699 9404",
   defaultAgentCommission: "500",
   reservationHoldDays: "14",

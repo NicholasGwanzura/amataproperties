@@ -21,7 +21,7 @@ const WHITE       = "#FFFFFF";
 const GREEN       = "#16a34a";
 const GREEN_LIGHT = "#f0fdf4";
 const GREEN_BORDER= "#bbf7d0";
-const RED         = "#dc2626";
+const RED         = "#DB1F26";
 
 const base = StyleSheet.create({
   page: {

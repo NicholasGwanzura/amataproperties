@@ -2,95 +2,148 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { company, SALES_LINES, waLink } from "@/config";
+import { SERVICES } from "@/lib/services";
 
 const exploreLinks = [
   { href: "/developments", label: "Developments" },
   { href: "/services", label: "Services" },
-  { href: "/about", label: "Our story" },
+  { href: "/about", label: "About Us" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
-const serviceLinks = [
-  { href: "/developments", label: "Residential developments" },
-  { href: "/contact", label: "Property sales" },
-  { href: "/services", label: "Property marketing" },
-  { href: "/contact", label: "Advisory & partnerships" },
+const legalLinks = [
+  { href: "/legal/privacy", label: "Privacy" },
+  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/cookies", label: "Cookies" },
 ];
 
-const socialIconClass = "grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#DB1F26] hover:bg-[#DB1F26] hover:text-white";
+const serviceLinks = SERVICES.map(({ slug, title }) => ({ href: `/services#${slug}`, label: title }));
 
 // Only profiles configured in config/company.ts are shown.
 const socialLinks = [
+  { href: company.social.facebook as string, label: "Facebook", icon: Facebook },
   { href: company.social.instagram as string, label: "Instagram", icon: Instagram },
   { href: company.social.linkedin as string, label: "LinkedIn", icon: Linkedin },
-  { href: company.social.facebook as string, label: "Facebook", icon: Facebook },
 ].filter((link) => link.href);
 
+const headingClass = "mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50";
+const linkClass = "text-sm text-white/75 transition hover:text-white focus-visible:text-white focus-visible:outline-none";
+const iconButtonClass =
+  "grid size-11 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#DB1F26] hover:bg-[#DB1F26] hover:text-white";
+
 export function AppFooter() {
+  const [primaryLine, secondaryLine] = SALES_LINES;
+
   return (
-    <footer className="overflow-hidden bg-[#0d0b0c] text-white">
-      <section className="relative mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 lg:px-8 lg:pb-20 lg:pt-24">
-        <div className="pointer-events-none absolute -right-24 top-0 size-80 rounded-full bg-[#DB1F26]/20 blur-3xl" />
-        <div className="relative grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:pb-20">
-          <div>
-            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#DB1F26]">The Amata brief</p>
-            <h2 className="max-w-2xl text-4xl font-semibold leading-[0.98] tracking-[-0.05em] text-white sm:text-6xl">
-              Property decisions,<br /><span className="text-white">made clearer.</span>
-            </h2>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/75 sm:text-base">
-              Specialists in residential developments, property sales, marketing, and advisory across Zimbabwe.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/contact" className="inline-flex h-12 items-center gap-2 rounded-full bg-[#DB1F26] px-6 text-sm font-semibold text-white shadow-lg shadow-[#DB1F26]/20 transition hover:-translate-y-0.5 hover:bg-[#ed252d]">
-              Start a conversation <ArrowUpRight className="size-4" />
-            </Link>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 text-sm font-semibold text-white transition hover:border-white/35 hover:bg-white/10">
-              <MessageCircle className="size-4 text-[#DB1F26]" /> WhatsApp us
-            </a>
-          </div>
+    <footer className="relative overflow-hidden bg-ink text-white">
+      {/* Brand accent line */}
+      <div className="h-1 bg-gradient-to-r from-[#DB1F26] via-[#DB1F26]/60 to-transparent" />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Quick contact strip */}
+        <div className="grid gap-px overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-white/10 sm:grid-cols-3">
+          <a href={primaryLine?.href ?? `tel:${company.phone1Tel}`} className="group flex items-center gap-4 bg-ink px-5 py-5 transition hover:bg-white/[0.04]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#DB1F26]/15 text-[#DB1F26] transition group-hover:bg-[#DB1F26] group-hover:text-white"><Phone className="size-4" aria-hidden /></span>
+            <span>
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Call Us</span>
+              <span className="mt-0.5 block text-sm font-semibold">{primaryLine?.number ?? company.phone1}</span>
+            </span>
+          </a>
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 bg-ink px-5 py-5 transition hover:bg-white/[0.04]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#DB1F26]/15 text-[#DB1F26] transition group-hover:bg-[#DB1F26] group-hover:text-white"><MessageCircle className="size-4" aria-hidden /></span>
+            <span>
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">WhatsApp</span>
+              <span className="mt-0.5 block text-sm font-semibold">Chat with Our Team</span>
+            </span>
+          </a>
+          <a href={`mailto:${company.email}`} className="group flex items-center gap-4 bg-ink px-5 py-5 transition hover:bg-white/[0.04]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#DB1F26]/15 text-[#DB1F26] transition group-hover:bg-[#DB1F26] group-hover:text-white"><Mail className="size-4" aria-hidden /></span>
+            <span className="min-w-0">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Email</span>
+              <span className="mt-0.5 block truncate text-sm font-semibold">{company.email}</span>
+            </span>
+          </a>
         </div>
 
-        <div className="grid gap-12 border-b border-white/10 py-14 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.75fr_0.85fr_1.2fr] lg:py-16">
-          <div>
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="Amata Properties home">
-              <Image src="/amata-logo-white.svg" alt="Amata Properties" width={320} height={84} className="h-20 w-auto object-contain" />
+        {/* Main columns */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.3fr_0.7fr_1.1fr_1fr] lg:gap-12 lg:py-16">
+          <div className="col-span-2 lg:col-span-1">
+            <Link href="/" className="inline-flex" aria-label="Amata Properties home">
+              <Image src="/amata-logo-white.svg" alt="Amata Properties" width={240} height={63} className="h-12 w-auto object-contain" />
             </Link>
-            <p className="mt-6 max-w-xs text-sm leading-6 text-white/70">{company.tagline}.</p>
-            <div className="mt-7 flex gap-2">
-              {socialLinks.map(({ href, label, icon: Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={socialIconClass}><Icon className="size-4" /></a>
+            <p className="mt-5 max-w-xs text-sm leading-6 text-white/70">
+              Your trusted real estate partner in Zimbabwe, connecting people to quality property for living, business and investment.
+            </p>
+            {socialLinks.length > 0 && (
+              <div className="mt-6 flex gap-2">
+                {socialLinks.map(({ href, label, icon: Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Amata on ${label}`} className={iconButtonClass}>
+                    <Icon className="size-4" aria-hidden />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <nav aria-label="Footer" className="col-span-1">
+            <p className={headingClass}>Explore</p>
+            <ul className="space-y-3">
+              {exploreLinks.map(({ href, label }) => (
+                <li key={href}><Link href={href} className={linkClass}>{label}</Link></li>
               ))}
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Amata" className={socialIconClass}><MessageCircle className="size-4" /></a>
-              <a href={`tel:${company.phone1Tel}`} aria-label="Call Amata" className={socialIconClass}><Phone className="size-4" /></a>
-              <a href={`mailto:${company.email}`} aria-label="Email Amata" className={socialIconClass}><Mail className="size-4" /></a>
+            </ul>
+          </nav>
+
+          <nav aria-label="Services" className="col-span-1">
+            <p className={headingClass}>What We Do</p>
+            <ul className="space-y-3">
+              {serviceLinks.map(({ href, label }) => (
+                <li key={href}><Link href={href} className={linkClass}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="col-span-2 lg:col-span-1">
+            <p className={headingClass}>Visit Us</p>
+            <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3 text-sm leading-6 text-white/75 transition hover:text-white">
+              <MapPin className="mt-1 size-4 shrink-0 text-[#DB1F26]" aria-hidden />
+              <span>
+                {company.address}
+                <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-brand-red-on-dark group-hover:text-white">Get Directions <ArrowUpRight className="size-3" aria-hidden /></span>
+              </span>
+            </a>
+            <div className="mt-5 flex items-start gap-3">
+              <Phone className="mt-1 size-4 shrink-0 text-[#DB1F26]" aria-hidden />
+              <div className="space-y-1">
+                {[primaryLine, secondaryLine].filter(Boolean).map((line) => (
+                  <a key={line!.number} href={line!.href} className={`block ${linkClass}`}>{line!.number}</a>
+                ))}
+              </div>
             </div>
           </div>
-
-          <div>
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/50">Navigate</p>
-            <ul className="space-y-3">{exploreLinks.map(({ href, label }) => <li key={href}><Link href={href} className="text-sm text-white/75 transition hover:text-white">{label}</Link></li>)}</ul>
-          </div>
-
-          <div>
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/50">What we do</p>
-            <ul className="space-y-3">{serviceLinks.map(({ href, label }) => <li key={label}><Link href={href} className="text-sm text-white/75 transition hover:text-white">{label}</Link></li>)}</ul>
-          </div>
-
-          <div>
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/50">Find us</p>
-            <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-sm leading-6 text-white/75 transition hover:text-white"><MapPin className="mt-1 size-4 shrink-0 text-[#DB1F26]" />{company.address}</a>
-            <div className="mt-5 flex items-start gap-3"><Phone className="mt-1 size-4 shrink-0 text-[#DB1F26]" /><div className="space-y-1">{SALES_LINES.slice(0, 2).map(({ number, href }) => <a key={number} href={href} className="block text-sm text-white/75 transition hover:text-white">{number}</a>)}</div></div>
-            <a href={`mailto:${company.email}`} className="mt-5 block text-sm text-white/75 transition hover:text-white">{company.email}</a>
-          </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 pt-6 text-[11px] text-white/55 sm:flex-row">
-          <span>© {new Date().getFullYear()} {company.name} {company.legalSuffix}. All rights reserved.</span>
-          <span>Developed &amp; Maintained by <a href="https://spiritusglobal.tech" target="_blank" rel="noopener noreferrer" className="font-semibold text-white/80 transition hover:text-white">Spiritus Systems</a> — <a href="https://spiritusglobal.tech" target="_blank" rel="noopener noreferrer" className="transition hover:text-white">spiritusglobal.tech</a></span>
+        {/* Bottom bar */}
+        <div className="flex flex-col gap-4 border-t border-white/10 pb-24 pt-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between md:pb-6 md:pr-24">
+          <p>© {new Date().getFullYear()} {company.name} {company.legalSuffix}. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {legalLinks.map(({ href, label }) => (
+              <li key={href}><Link href={href} className="transition hover:text-white">{label}</Link></li>
+            ))}
+          </ul>
+          <a
+            href="https://spiritusglobal.tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-2 pr-3.5 text-white/60 transition hover:border-[#DB1F26]/60 hover:bg-[#DB1F26]/10 hover:text-white"
+          >
+            <span className="size-1.5 rounded-full bg-[#DB1F26]" aria-hidden />
+            Developed &amp; Maintained by <span className="font-semibold text-white/85 group-hover:text-white">Spiritus Systems</span>
+            <ArrowUpRight className="size-3 opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" aria-hidden />
+          </a>
         </div>
-      </section>
+      </div>
     </footer>
   );
 }

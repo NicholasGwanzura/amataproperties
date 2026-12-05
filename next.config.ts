@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "plus.unsplash.com" },
     ],
   },
+  async redirects() {
+    return [{ source: "/news", destination: "/faq", permanent: true }];
+  },
   // Security & PWA headers
   async headers() {
     return [

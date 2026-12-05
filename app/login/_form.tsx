@@ -52,7 +52,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-brand-red">
           {error}
         </div>
       )}
@@ -64,7 +64,7 @@ export function LoginForm() {
         <div className="flex items-center justify-between">
           <span>Password</span>
           <Link href="/forgot-password" className="text-xs text-primary hover:underline">
-            Forgot password?
+            Forgot Password?
           </Link>
         </div>
         <input type="password" name="password" placeholder="Enter password" required autoComplete="current-password" />
@@ -73,7 +73,7 @@ export function LoginForm() {
         disabled={loading}
         className="h-11 w-full rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:translate-y-0 disabled:opacity-50"
       >
-        {loading ? "Signing in…" : "Log In"}
+        {loading ? "Signing In…" : "Log In"}
       </button>
     </form>
   );

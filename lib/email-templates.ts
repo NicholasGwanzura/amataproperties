@@ -15,7 +15,7 @@ function shell(title: string, body: string): string {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 </head>
-<body style="margin:0;padding:0;background:#FFFFFF;font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+<body style="margin:0;padding:0;background:#FFFFFF;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;padding:32px 16px;">
 <tr><td align="center">
 <table width="100%" style="max-width:560px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #E0DCD0;">
@@ -127,7 +127,7 @@ export function inviteEmail(data: {
       ["Temporary Password", data.password],
       ["Role", roleLabel],
     ])}
-    ${paragraph(`<strong style="color:#dc2626;">Security:</strong> Please change your password immediately after your first login.`)}
+    ${paragraph(`<strong style="color:#DB1F26;">Security:</strong> Please change your password immediately after your first login.`)}
     ${button("Sign In to Your Account", `${BASE}/login`)}
     ${divider()}
     ${paragraph(`If you did not expect this invitation, please contact us immediately at <a href="mailto:${company.infoEmail}" style="color:${ACCENT_COLOR};">${company.infoEmail}</a>.`)}
@@ -195,7 +195,7 @@ export function reservationConfirmedEmail(data: {
     ${greeting(data.clientName)}
     ${paragraph("Your stand reservation has been received. Your stand is held for <strong>24 hours</strong> — please pay your deposit as soon as possible to secure your allocation.")}
     ${infoTable(rows)}
-    ${badge("Deposit Required Within 24 Hours", "#dc2626")}
+    ${badge("Deposit Required Within 24 Hours", "#DB1F26")}
     ${divider()}
     ${data.agentName
       ? paragraph(`Your assigned agent is <strong>${data.agentName}</strong> (<a href="mailto:${data.agentEmail}" style="color:${ACCENT_COLOR};">${data.agentEmail}</a>) who will contact you shortly with deposit instructions.`)
@@ -263,9 +263,9 @@ export function agentPresaleNotificationEmail(data: {
     ${greeting(data.agentName)}
     ${paragraph(`A presale reservation has been created under your name. Please follow up with <strong>${data.clientName}</strong> regarding their deposit payment.`)}
     ${infoTable(rows)}
-    ${badge("Deposit Required", "#dc2626")}
+    ${badge("Deposit Required", "#DB1F26")}
     ${divider()}
-    ${paragraph(`<strong style="color:#dc2626;">This reservation expires on ${data.expiresAt}.</strong> Ensure the client pays their deposit promptly to secure the stand.`)}
+    ${paragraph(`<strong style="color:#DB1F26;">This reservation expires on ${data.expiresAt}.</strong> Ensure the client pays their deposit promptly to secure the stand.`)}
     ${button("Manage Presale", `${BASE}/agent/presales`)}
   `;
   return shell(`New Presale — ${data.reference}`, body);
@@ -605,13 +605,13 @@ export function installmentReminderEmail(data: {
   ];
 
   const warningBadge = isChronic
-    ? badge("FINAL NOTICE", "#dc2626")
+    ? badge("FINAL NOTICE", "#DB1F26")
     : data.isOverdue
-      ? badge("OVERDUE", data.urgency === "urgent" ? "#dc2626" : "#ea580c")
+      ? badge("OVERDUE", data.urgency === "urgent" ? "#DB1F26" : "#ea580c")
       : badge("DUE SOON", "#ca8a04");
 
   const urgencyMessage = isChronic
-    ? `<p style="margin:14px 0 0;padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;color:#dc2626;font-size:13px;font-weight:600;">This is your final reminder. Continued non-payment may result in escalation to our legal department.</p>`
+    ? `<p style="margin:14px 0 0;padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;color:#DB1F26;font-size:13px;font-weight:600;">This is your final reminder. Continued non-payment may result in escalation to our legal department.</p>`
     : data.urgency === "urgent"
       ? `<p style="margin:14px 0 0;padding:12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;color:#c2410c;font-size:13px;">Your installment is now significantly overdue. Please arrange payment immediately to avoid further escalation.</p>`
       : data.urgency === "firm"

@@ -100,11 +100,11 @@ export function AppHeader() {
     >
       {/* Announcement bar */}
       {!displayProfile && !isAuthPage && (
-        <div className="border-b border-border/40 bg-black px-4 py-2 text-center text-[11px] font-medium tracking-wide text-white">
+        <div className="border-b border-border/40 bg-ink px-4 py-2 text-center text-[11px] font-medium tracking-wide text-white">
           <span className="mr-2 inline-block size-1.5 rounded-full bg-[#DB1F26] align-middle" />
           {company.tagline}.{" "}
           <Link href="/developments" className="font-semibold text-white underline decoration-[#DB1F26] decoration-2 underline-offset-4 hover:decoration-white">
-            View developments
+            View Developments
           </Link>
         </div>
       )}
@@ -231,7 +231,7 @@ export function AppHeader() {
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-background py-2.5 text-sm font-semibold text-foreground"
             >
               <Phone className="size-4 text-primary" />
-              Call us
+              Call Us
             </a>
             <Link
               href="/login"

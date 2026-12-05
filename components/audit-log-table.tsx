@@ -389,7 +389,7 @@ export default function AuditLogTable({ logs, total, limit, offset, module, sear
                 <div className="flex-1 min-w-0">
                   {/* Top row: module badge + timestamp */}
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-muted px-2 py-0.5 text-[10px] font-semibold">{log.module}</span>
+                    <span className="rounded bg-muted px-2 py-0.5 text-[11px] font-semibold">{log.module}</span>
                     <span className="text-[11px] text-muted-foreground">{formatDateShort(log.createdAt)}</span>
                   </div>
 
@@ -428,7 +428,7 @@ export default function AuditLogTable({ logs, total, limit, offset, module, sear
                     <div>
                       <div className="mb-1.5 flex items-center gap-1.5">
                         <span className="inline-block size-2 rounded-full bg-amber-400" />
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                           Previous Value
                         </p>
                       </div>
@@ -439,7 +439,7 @@ export default function AuditLogTable({ logs, total, limit, offset, module, sear
                     <div>
                       <div className="mb-1.5 flex items-center gap-1.5">
                         <span className="inline-block size-2 rounded-full bg-emerald-400" />
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                           New Value
                         </p>
                       </div>
@@ -450,7 +450,7 @@ export default function AuditLogTable({ logs, total, limit, offset, module, sear
                   </div>
 
                   {/* Metadata footer */}
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-background/60 px-3 py-2 text-[10px] text-muted-foreground">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-background/60 px-3 py-2 text-[11px] text-muted-foreground">
                     {log.user && (
                       <span>
                         By: <strong>{log.user.name}</strong> ({log.user.email})

@@ -25,9 +25,9 @@ function ResetForm() {
 
   if (!token || !email) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-900">
-        <p className="font-semibold">Invalid reset link</p>
-        <p className="mt-1 text-red-700">
+      <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-brand-red">
+        <p className="font-semibold">Invalid Reset Link</p>
+        <p className="mt-1 text-brand-red">
           This link is missing required parameters.{" "}
           <Link href="/forgot-password" className="font-semibold underline underline-offset-2">
             Request a new one
@@ -61,7 +61,7 @@ function ResetForm() {
       <input type="hidden" name="token" value={token} />
 
       {state && !state.ok && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-brand-red">
           {state.error}
         </div>
       )}
@@ -120,7 +120,7 @@ export default function ResetPasswordPage() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-sm font-semibold tracking-tight">Amata</span>
-            <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">Zimbabwe</span>
+            <span className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">Zimbabwe</span>
           </span>
         </div>
 
@@ -130,7 +130,7 @@ export default function ResetPasswordPage() {
             <KeyRound className="size-5" />
           </span>
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Set new password</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Set New Password</h1>
             <p className="mt-1 text-[14px] text-muted-foreground">
               Choose a strong password for your account.
             </p>

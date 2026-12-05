@@ -59,7 +59,7 @@ export const branding = {
     foreground: "#854D0E",
   },
   error: {
-    DEFAULT: "#DC2626",
+    DEFAULT: "#DB1F26",
     light: "#FEE2E2",
     foreground: "#991B1B",
   },
@@ -89,17 +89,17 @@ export const branding = {
   fonts: {
     /** Primary interface font */
     sans: {
-      name: "Manrope",
-      import: "Manrope",
-      weights: "200..800",
-      variable: "--font-manrope",
+      name: "Instrument Sans",
+      import: "Instrument_Sans",
+      weights: "400;500;600",
+      variable: "--font-body",
     },
     /** Display / heading font for public pages */
     display: {
-      name: "Manrope",
-      import: "Manrope",
-      weight: "700",
-      variable: "--font-manrope",
+      name: "Cormorant Garamond",
+      import: "Cormorant_Garamond",
+      weight: "600",
+      variable: "--font-heading",
     },
   },
 } as const;

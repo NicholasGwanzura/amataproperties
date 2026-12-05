@@ -6,7 +6,12 @@ export const alt = `${company.name} - Connecting you to prime property opportuni
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+export default async function Image() {
+  const [semiBold, regular] = await Promise.all([
+    fetch(new URL("./fonts/InstrumentSans-SemiBold.woff", import.meta.url)).then((r) => r.arrayBuffer()),
+    fetch(new URL("./fonts/InstrumentSans-Regular.woff", import.meta.url)).then((r) => r.arrayBuffer()),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -20,7 +25,7 @@ export default function Image() {
           justifyContent: "flex-end",
           padding: "72px 80px",
           position: "relative",
-          fontFamily: "Manrope, system-ui, -apple-system, sans-serif",
+          fontFamily: "Instrument Sans",
         }}
       >
         {/* Amata red top bar */}
@@ -83,7 +88,7 @@ export default function Image() {
         <div
           style={{
             fontSize: "72px",
-            fontWeight: 800,
+            fontWeight: 600,
             color: "white",
             lineHeight: 1.05,
             marginBottom: "22px",
@@ -128,7 +133,7 @@ export default function Image() {
               justifyContent: "center",
               fontSize: "18px",
               color: "white",
-              fontWeight: 800,
+              fontWeight: 600,
             }}
           >
             A
@@ -145,6 +150,12 @@ export default function Image() {
         </div>
       </div>
     ),
-    { ...size },
+    {
+      ...size,
+      fonts: [
+        { name: "Instrument Sans", data: semiBold, weight: 600, style: "normal" },
+        { name: "Instrument Sans", data: regular, weight: 400, style: "normal" },
+      ],
+    },
   );
 }

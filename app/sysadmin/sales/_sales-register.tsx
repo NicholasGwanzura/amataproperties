@@ -800,7 +800,7 @@ export function SalesRegister({
                         <td className="kpi-number px-3 py-3 text-right font-semibold text-emerald-700">
                           <span>{money(finance.propertyPaid)}</span>
                           {finance.isReconciledFromLedger ? (
-                            <p className="mt-0.5 text-[10px] font-medium text-amber-700">ledger</p>
+                            <p className="mt-0.5 text-[11px] font-medium text-amber-700">ledger</p>
                           ) : null}
                         </td>
                       )}
@@ -857,7 +857,7 @@ export function SalesRegister({
                                 {money(parseFloat(commission.amount))}
                               </span>
                               <span
-                                className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[10px] font-semibold ${getCommissionStatusColor(commission.status)}`}
+                                className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[11px] font-semibold ${getCommissionStatusColor(commission.status)}`}
                               >
                                 {commission.status}
                               </span>
