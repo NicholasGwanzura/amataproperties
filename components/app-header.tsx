@@ -7,6 +7,7 @@ import { LogIn, LogOut, Menu, Phone, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { company } from "@/config";
 import { SITE } from "@/lib/site-config";
+import { getOpenJobs } from "@/lib/careers";
 
 const dashboardProfiles: Record<string, { name: string; role: string }> = {
   "/sysadmin": { name: "System Admin", role: "Sys Admin" },
@@ -90,6 +91,8 @@ export function AppHeader() {
     };
   }, [profile]);
 
+  const hiring = getOpenJobs().length > 0;
+
   return (
     <header
       className={`sticky top-0 z-40 border-b border-border/60 transition-all duration-300 ${
@@ -102,9 +105,9 @@ export function AppHeader() {
       {!displayProfile && !isAuthPage && (
         <div className="border-b border-border/40 bg-ink px-4 py-2 text-center text-[11px] font-medium tracking-wide text-white">
           <span className="mr-2 inline-block size-1.5 rounded-full bg-[#DB1F26] align-middle" />
-          {company.tagline}.{" "}
-          <Link href="/developments" className="font-semibold text-white underline decoration-[#DB1F26] decoration-2 underline-offset-4 hover:decoration-white">
-            View Developments
+          {hiring ? "We're Hiring: Property Negotiator." : `${company.tagline}.`}{" "}
+          <Link href={hiring ? "/careers" : "/developments"} className="font-semibold text-white underline decoration-[#DB1F26] decoration-2 underline-offset-4 hover:decoration-white">
+            {hiring ? "Apply Now" : "View Developments"}
           </Link>
         </div>
       )}

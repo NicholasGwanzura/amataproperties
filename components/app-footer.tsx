@@ -8,6 +8,7 @@ const exploreLinks = [
   { href: "/developments", label: "Developments" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },
+  { href: "/careers", label: "Careers" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];

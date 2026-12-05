@@ -10,6 +10,7 @@ const STATIC_ROUTES = [
   "/developments",
   "/services",
   "/about",
+  "/careers",
   "/contact",
   "/faq",
   "/legal/privacy",
