@@ -50,7 +50,7 @@ export async function generateMetadata({
   const description = `${dev.description.slice(0, 155).trimEnd()}…`;
   const url = appUrl(`/developments/${slug}`);
 
-  const ogImageUrl = dev.heroImage?.startsWith("http") ? dev.heroImage : "/opengraph-image";
+  const ogImageUrl = dev.heroImage?.startsWith("http") ? dev.heroImage : "/opengraph-image.jpg";
 
   return {
     title: toTitleCase(dev.name),

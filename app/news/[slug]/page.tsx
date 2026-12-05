@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const ogImage = post.coverImage?.startsWith("http")
     ? { url: post.coverImage, width: 1200, height: 630, alt: post.title }
-    : { url: "/opengraph-image", width: 1200, height: 630, alt: "Amata Properties" };
+    : { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Amata Properties" };
 
   return {
     title: post.title,

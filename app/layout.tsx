@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/app-header";
 import { ToastProvider } from "@/components/toast";
 import { Analytics } from "@/components/analytics";
 import { WhatsAppBubble } from "@/components/whatsapp-bubble";
-import { app, appUrl, company } from "@/config";
+import { app, company } from "@/config";
 import { fontBody, fontHeading } from "./fonts";
 import "./globals.css";
 
@@ -28,14 +28,12 @@ export const metadata: Metadata = {
     url: app.url,
     title: company.name,
     description: DESCRIPTION,
-    images: [{ url: appUrl("/opengraph-image"), width: 1200, height: 630, alt: `${company.name} - Zimbabwe property` }],
     locale: company.locale,
   },
   twitter: {
     card: "summary_large_image",
     title: company.name,
     description: DESCRIPTION,
-    images: [{ url: appUrl("/opengraph-image"), alt: `${company.name} - Zimbabwe property` }],
   },
   robots: { index: true, follow: true },
   icons: {

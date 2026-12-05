@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Developments | Amata",
     description:
       "Explore residential and industrial stands in Spitzkop and Willdale, Harare, with clear pricing, local expertise, and support from Amata.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Amata Properties – residential stands in Zimbabwe" }],
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Amata Properties – residential stands in Zimbabwe" }],
   },
 };
 import { DevelopmentCard } from "@/components/development-card";

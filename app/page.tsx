@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     url: "/",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Amata Properties – residential stands in Zimbabwe" }],
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Amata Properties – residential stands in Zimbabwe" }],
   },
 };
 
