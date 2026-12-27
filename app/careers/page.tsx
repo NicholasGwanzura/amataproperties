@@ -9,12 +9,17 @@ import { cn } from "@/lib/utils";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: "Careers | Property Negotiator Vacancy",
-  description:
-    "Join Amata Properties in Harare as a Property Negotiator. View the role, requirements and how to apply before 24 December 2026.",
-  alternates: { canonical: "/careers" },
-};
+/** Follows the open roles, so a closed vacancy stops being advertised in search results. */
+export function generateMetadata(): Metadata {
+  const [job] = getOpenJobs();
+  return {
+    title: job ? `Careers | ${job.title} Vacancy` : "Careers",
+    description: job
+      ? `Join Amata Properties in Harare as a ${job.title}. View the role, requirements and how to apply before ${formatDeadline(job)}.`
+      : "Careers at Amata Properties in Harare. See current vacancies, or send your CV for future roles with our real estate team.",
+    alternates: { canonical: "/careers" },
+  };
+}
 
 const EMPLOYMENT_LABEL: Record<Job["employmentType"], string> = {
   FULL_TIME: "Full Time",
