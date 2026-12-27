@@ -1,13 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Check, Clock, FileCheck2, Mail, MapPin, MapPinned, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Check, Clock, Mail, MapPin, MapPinned, MessageCircle, Phone } from "lucide-react";
 import { DevelopmentsMapLoader } from "@/components/developments-map-loader";
-import { DetailSection, FactsBar, IconTile, SectionHead } from "@/components/detail-ui";
+import { DetailSection, FactsBar, SectionHead } from "@/components/detail-ui";
 import { ListingCard } from "@/components/listing-card";
+import { CONTAINER, pill } from "@/components/marketing";
 import { appUrl, company, waLink } from "@/config";
 import { LISTINGS, listingFromPrice, listingHighestPrice, listingSizeRange, type Listing } from "@/lib/listings";
 import { toTitleCase } from "@/lib/title-case";
-import { usd } from "@/lib/utils";
+import { cn, usd } from "@/lib/utils";
+
+/** Hero photos too small to run full width: shown contained beside the text instead. */
+const LOW_RES_HERO: Record<string, { width: number; height: number; frame: string }> = {
+  "christopher-mews": { width: 300, height: 225, frame: "max-w-[420px]" },
+  "spitzkop-gardens": { width: 739, height: 415, frame: "max-w-[640px]" },
+};
 
 function jsonLd(listing: Listing) {
   const url = appUrl(`/developments/${listing.slug}`);
@@ -93,6 +100,26 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
   const hasDates = listing.progress.targetCompletion || listing.progress.readyToBuild;
 
+  const lowRes = LOW_RES_HERO[listing.slug];
+  const heroText = (
+    <div className="min-w-0 text-white">
+      <nav aria-label="Breadcrumb" className="mb-4 text-xs text-white/80">
+        <ol className="flex flex-wrap items-center gap-x-1.5">
+          <li><Link href="/" className="inline-flex min-h-11 items-center hover:text-white hover:underline">Home</Link></li>
+          <li aria-hidden>/</li>
+          <li><Link href="/developments" className="inline-flex min-h-11 items-center hover:text-white hover:underline">Developments</Link></li>
+          <li aria-hidden>/</li>
+          <li aria-current="page" className="text-white">{name}</li>
+        </ol>
+      </nav>
+      <span className="mb-4 inline-flex w-fit rounded-full bg-brand-red px-3 py-1 text-xs font-semibold text-white">
+        {listing.badge}
+      </span>
+      <h1 className="title-1 max-w-4xl">{name}</h1>
+      <p className="mt-4 text-base font-semibold text-white/80 sm:text-lg">{toTitleCase(listing.headline)}</p>
+    </div>
+  );
+
   return (
     <main className="pb-24 lg:pb-0">
       <script
@@ -101,37 +128,30 @@ export function ListingDetail({ listing }: { listing: Listing }) {
       />
 
       {/* Hero */}
-      <section className="relative min-h-[52vh] overflow-hidden bg-ink">
-        <Image src={listing.heroImage} alt={name} fill priority className="object-cover opacity-60" sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/10" />
-        <div className="relative mx-auto flex min-h-[52vh] max-w-7xl flex-col justify-end px-4 pb-20 pt-24 text-white">
-          <nav aria-label="Breadcrumb" className="mb-4 text-xs text-white/70">
-            <ol className="flex flex-wrap items-center gap-1.5">
-              <li><Link href="/" className="hover:text-white hover:underline">Home</Link></li>
-              <li aria-hidden>/</li>
-              <li><Link href="/developments" className="hover:text-white hover:underline">Developments</Link></li>
-              <li aria-hidden>/</li>
-              <li aria-current="page" className="text-white">{name}</li>
-            </ol>
-          </nav>
-          <span className="mb-4 inline-flex w-fit rounded-full bg-brand-red px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
-            {listing.badge}
-          </span>
-          <h1 className="font-display max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">{name}</h1>
-          <p className="mt-4 text-base font-semibold text-white sm:text-lg">{toTitleCase(listing.headline)}</p>
-          <p className="mt-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] text-brand-red-on-dark">
-            <MapPinned className="size-4" /> {listing.location}
-          </p>
-        </div>
-      </section>
+      {lowRes ? (
+        <section className="bg-ink">
+          <div className={cn(CONTAINER, "grid gap-8 pb-20 pt-6 lg:grid-cols-2 lg:items-center lg:pt-12")}>
+            {heroText}
+            <div className={cn("w-full overflow-hidden rounded-2xl lg:justify-self-end", lowRes.frame)}>
+              <Image src={listing.heroImage} alt={name} width={lowRes.width} height={lowRes.height} priority className="h-auto w-full" sizes={`(min-width: 640px) ${lowRes.width}px, 100vw`} />
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="relative min-h-[52vh] overflow-hidden bg-ink">
+          <Image src={listing.heroImage} alt={name} fill priority className="object-cover" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/40" />
+          <div className={cn(CONTAINER, "relative flex min-h-[52vh] flex-col justify-end pb-20 pt-24")}>{heroText}</div>
+        </section>
+      )}
 
       <FactsBar facts={facts} />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pt-12 lg:grid-cols-[1fr_380px] lg:gap-12">
+      <div className={cn(CONTAINER, "grid grid-cols-1 gap-10 pt-12 lg:grid-cols-[1fr_380px] lg:gap-12")}>
         <div className="min-w-0">
           {/* Description */}
           <DetailSection>
-            <SectionHead eyebrow={listing.category} title="About This Development" />
+            <SectionHead title="About This Development" />
             <div className="mt-6 max-w-3xl space-y-4 text-base leading-7 text-[#1a1515]/75">
               {listing.description.map((p) => (
                 <p key={p}>{p}</p>
@@ -142,11 +162,11 @@ export function ListingDetail({ listing }: { listing: Listing }) {
           {/* Gallery */}
           {listing.gallery.length > 1 && (
             <DetailSection>
-              <SectionHead eyebrow="Visuals" title="Gallery" />
+              <SectionHead title="Gallery" />
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {listing.gallery.map((src, i) => (
-                  <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="card-surface group relative block aspect-[4/3] overflow-hidden" aria-label={`Open ${name} image ${i + 1} full size`}>
-                    <Image src={src} alt={`${name}, image ${i + 1}`} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+                  <a key={src} href={src} target="_blank" rel="noopener noreferrer" className={cn("card-surface group relative block overflow-hidden", i === 0 ? "aspect-[4/3] sm:col-span-2 sm:aspect-[16/9]" : "aspect-[4/3]")} aria-label={`Open ${name} image ${i + 1} full size`}>
+                    <Image src={src} alt={`${name}, image ${i + 1}`} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes={i === 0 ? "(min-width: 1024px) 800px, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"} />
                   </a>
                 ))}
               </div>
@@ -155,7 +175,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
           {/* Pricing */}
           <DetailSection>
-            <SectionHead eyebrow="Transparent Pricing" title="Pricing & Payment" />
+            <SectionHead title="Pricing & Payment" />
             <div className={`mt-6 grid gap-6 ${listing.options.length > 1 ? "lg:grid-cols-2" : ""}`}>
               {listing.options.map((o) => {
                 const depositShare = Math.min(100, Math.max(0, (o.deposit / o.totalInclVat) * 100));
@@ -240,19 +260,19 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
           {/* Documents */}
           <DetailSection>
-            <SectionHead eyebrow="Peace of Mind" title="Documentation & Compliance" />
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            <SectionHead title="Documentation & Compliance" />
+            <ul className="mt-6 border-t border-[#1a1515]/10">
               {listing.documents.map((d) => (
-                <li key={d} className="card-surface flex items-center gap-4 p-4">
-                  <IconTile><FileCheck2 className="size-5" /></IconTile>
-                  <span className="text-sm font-medium">{d}</span>
+                <li key={d} className="flex items-start gap-3 border-b border-[#1a1515]/10 py-3.5 last:border-b-0 last:pb-0">
+                  <Check className="mt-1 size-4 shrink-0 text-brand-red" aria-hidden />
+                  <span className="text-base">{d}</span>
                 </li>
               ))}
               {listing.localAuthority && (
-                <li className="card-surface flex items-center gap-4 p-4">
-                  <IconTile><ShieldCheck className="size-5" /></IconTile>
-                  <span className="text-sm font-medium">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Local Authority</span>
+                <li className="flex items-start gap-3 border-b border-[#1a1515]/10 py-3.5 last:border-b-0 last:pb-0">
+                  <Check className="mt-1 size-4 shrink-0 text-brand-red" aria-hidden />
+                  <span className="text-base">
+                    <span className="block text-sm font-semibold text-muted-foreground">Local Authority</span>
                     {listing.localAuthority}
                   </span>
                 </li>
@@ -262,7 +282,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
           {/* Progress */}
           <DetailSection>
-            <SectionHead eyebrow="Status" title="Development Progress" />
+            <SectionHead title="Development Progress" />
             {hasDates && (
               <dl className="mt-6 flex flex-wrap gap-3">
                 {listing.progress.targetCompletion && (
@@ -312,30 +332,32 @@ export function ListingDetail({ listing }: { listing: Listing }) {
           {/* Highlights */}
           {listing.highlights && listing.highlights.length > 0 && (
             <DetailSection>
-              <SectionHead eyebrow="Why Here" title="Strategic Location & Key Features" />
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <SectionHead title="Strategic Location & Key Features" />
+              <ul className="mt-6 border-t border-[#1a1515]/10">
                 {listing.highlights.map((h) => (
-                  <div key={h.title} className="card-surface p-5">
-                    <IconTile><BadgeCheck className="size-5" /></IconTile>
-                    <p className="mt-4 text-base font-semibold">{toTitleCase(h.title)}</p>
-                    <p className="mt-1.5 text-sm leading-6 text-[#1a1515]/70">{h.detail}</p>
-                  </div>
+                  <li key={h.title} className="flex items-start gap-3 border-b border-[#1a1515]/10 py-4 last:border-b-0 last:pb-0">
+                    <Check className="mt-1 size-4 shrink-0 text-brand-red" aria-hidden />
+                    <div>
+                      <p className="text-base font-semibold">{toTitleCase(h.title)}</p>
+                      <p className="mt-1 text-sm leading-6 text-[#1a1515]/75">{h.detail}</p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </DetailSection>
           )}
 
           {/* Site plan */}
           {listing.sitePlan && (
             <DetailSection id="site-plan">
-              <SectionHead eyebrow="Stand Layout" title="Site Plan" />
+              <SectionHead title="Site Plan" />
               <figure className="card-surface mt-6 overflow-hidden">
                 <a href={listing.sitePlan.src} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[4/3] bg-white" aria-label={`Open the ${name} site plan full size`}>
                   <Image src={listing.sitePlan.src} alt={`${name} site plan showing the stand layout`} fill className="object-contain p-2 transition group-hover:scale-[1.01]" sizes="(min-width: 1024px) 760px, 100vw" />
                 </a>
                 <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1a1515]/10 px-5 py-4 text-sm text-muted-foreground">
                   <span>{listing.sitePlan.caption}</span>
-                  <a href={listing.sitePlan.src} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-[#1a1515]/15 bg-white px-5 text-sm font-semibold text-foreground transition hover:border-brand-red/40 hover:bg-muted">
+                  <a href={listing.sitePlan.src} target="_blank" rel="noopener noreferrer" className={pill("outline")}>
                     <MapPinned className="size-4 text-brand-red" /> View Full Size
                   </a>
                 </figcaption>
@@ -345,7 +367,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
           {/* Location */}
           <DetailSection>
-            <SectionHead eyebrow={listing.location} title="Location" />
+            <SectionHead title="Location" />
             <div className="card-surface mt-6 overflow-hidden">
               <DevelopmentsMapLoader pins={[pin]} single />
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1a1515]/10 px-5 py-4">
@@ -357,7 +379,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
                   href={directions}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-[#1a1515]/15 bg-white px-5 text-sm font-semibold transition hover:border-brand-red/40 hover:bg-muted"
+                  className={pill("outline")}
                 >
                   <MapPin className="size-4 text-brand-red" /> Get Directions
                 </a>
@@ -368,27 +390,27 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
         {/* Enquiry */}
         <aside className="lg:pb-14">
-          <div id="enquire" className="scroll-mt-28 rounded-2xl bg-ink p-6 text-white shadow-lg lg:sticky lg:top-28">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red-on-dark">Talk to Amata</p>
-            <h2 className="mt-2 text-xl font-semibold">Enquire About {name}</h2>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-white/60">From (Incl. VAT)</p>
+          <div id="enquire" className="scroll-mt-28 rounded-2xl bg-ink p-6 text-white lg:sticky lg:top-28">
+            <p className="text-sm font-semibold text-white">Talk to Amata</p>
+            <h2 className="title-3 mt-2">Enquire About {name}</h2>
+            <p className="mt-4 text-xs font-semibold text-white/80">From (Incl. VAT)</p>
             <p className="mt-1 text-3xl font-semibold tabular-nums">{usd(fromPrice)}</p>
             <p className="mt-3 text-sm leading-6 text-white/75">Our team can share documents, availability and next steps.</p>
             <div className="mt-5 space-y-2.5">
-              <a href={`tel:${company.phone1Tel}`} className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand-red text-sm font-semibold text-white transition hover:opacity-90">
+              <a href={`tel:${company.phone1Tel}`} className={pill("red", "w-full focus-visible:outline-white")}>
                 <Phone className="size-4" /> Call {company.phone1}
               </a>
-              <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white text-sm font-semibold text-ink transition hover:bg-white/90">
+              <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className={pill("outline", "w-full border-white hover:bg-white/90 focus-visible:outline-white")}>
                 <MessageCircle className="size-4" /> WhatsApp
               </a>
-              <a href={mailto} className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/20 text-sm font-semibold text-white transition hover:bg-white/10">
+              <a href={mailto} className={pill("outline-dark", "w-full")}>
                 <Mail className="size-4" /> Email Us
               </a>
             </div>
-            <Link href="/contact" className="mt-4 block text-center text-sm font-semibold text-brand-red-on-dark underline-offset-4 hover:underline">
+            <Link href="/contact" className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold text-white underline-offset-4 hover:underline">
               Send an Enquiry Online &rarr;
             </Link>
-            <p className="mt-5 text-xs leading-5 text-white/60">
+            <p className="mt-5 text-xs leading-5 text-white/70">
               Prices in US dollars. VAT at 15.5%. Prices and availability subject to change; confirm with Amata before payment.
             </p>
           </div>
@@ -397,9 +419,9 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
       {/* More developments */}
       {otherListings.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pb-14">
+        <section className={cn(CONTAINER, "pb-14")}>
           <div className="border-t border-[#1a1515]/10 pt-12 sm:pt-14">
-            <SectionHead eyebrow="Keep Exploring" title="More Developments" />
+            <SectionHead title="More Developments" />
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {otherListings.map((l) => (
                 <ListingCard key={l.slug} listing={l} />
@@ -411,10 +433,10 @@ export function ListingDetail({ listing }: { listing: Listing }) {
 
       {/* Mobile action bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-[#1a1515]/10 bg-white/95 px-4 pt-3 backdrop-blur pb-[max(0.75rem,env(safe-area-inset-bottom))] print:hidden lg:hidden">
-        <a href={`tel:${company.phone1Tel}`} className="flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand-red text-sm font-semibold text-white">
+        <a href={`tel:${company.phone1Tel}`} className={pill("red", "flex-1")}>
           <Phone className="size-4" /> Call
         </a>
-        <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className="flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-ink text-sm font-semibold text-white">
+        <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className={pill("ink", "flex-1 focus-visible:outline-brand-red")}>
           <MessageCircle className="size-4" /> WhatsApp
         </a>
       </div>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
-import { SectionTitle } from "@/components/ui";
-import { SERVICES, SERVICES_SUMMARY } from "@/lib/services";
+import { BLEED_TEXT_LEFT, BLEED_TEXT_RIGHT, CONTAINER, Heading, PillLink, SitePlanPattern } from "@/components/marketing";
+import { SERVICES, SERVICES_SUMMARY, type Service } from "@/lib/services";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -10,61 +11,196 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-const services = SERVICES.map((service, index) => ({ ...service, number: String(index + 1).padStart(2, "0") }));
+const PHOTOS: Record<string, { src: string; alt: string; position?: string }> = {
+  "residential-property-sales": { src: "/photos/house-keys.jpg", alt: "House keys being handed over beside a rolled site plan" },
+  "land-and-stand-sales": { src: "/photos/site-plan-on-stand.jpg", alt: "Two buyers looking over a site plan with a consultant on an open stand" },
+  "commercial-and-industrial-property": { src: "/photos/industrial-park.jpg", alt: "Aerial view of warehouses and open plots in an industrial park" },
+  "property-marketing-and-development-partnerships": { src: "/photos/layout-plan-review.jpg", alt: "Three professionals reviewing a development layout plan", position: "object-right" },
+  "real-estate-investment-opportunities": { src: "/photos/modern-home.jpg", alt: "Modern family home with a landscaped garden and paved driveway", position: "object-right" },
+};
+
+/** Each row's text, split from the service description so it can be scanned. */
+const DETAILS: Record<string, { lead: string; points: string[] }> = {
+  "residential-property-sales": {
+    lead: "Whether you are buying or selling a home, we guide you from first conversation to completion.",
+    points: ["Quality homes for buyers", "Serious, qualified buyers for sellers", "One team throughout the sale"],
+  },
+  "land-and-stand-sales": {
+    lead: "Residential stands and land in established and emerging developments across Zimbabwe.",
+    points: ["Clear pricing", "Payment structures explained", "Clear information on documentation"],
+  },
+  "commercial-and-industrial-property": {
+    lead: "We help businesses and investors find, buy and sell commercial and industrial property.",
+    points: ["Offices and retail space", "Warehousing", "Industrial land"],
+  },
+  "property-marketing-and-development-partnerships": {
+    lead: "We partner with developers and landowners to market and sell their developments.",
+    points: ["Digital campaigns and social media", "Photography and video", "A focus on enquiries and sales"],
+  },
+  "real-estate-investment-opportunities": {
+    lead: "We connect investors with property opportunities and help them understand the details before they commit.",
+    points: ["Property for income", "Property for long-term growth", "Clear details before you commit"],
+  },
+};
 
 const support = [
-  "Understand your needs and objectives",
-  "Advise with relevant property information",
-  "Connect you to suitable opportunities",
-  "Facilitate clear next steps and transactions",
-  "Build lasting client and developer relationships",
+  { title: "Understand", desc: "We start with your needs and objectives." },
+  { title: "Advise", desc: "We share the property information that matters to your decision." },
+  { title: "Connect", desc: "We match you to suitable opportunities." },
+  { title: "Facilitate", desc: "We keep the next steps and the transaction clear." },
+  { title: "Build Relationships", desc: "We stay in touch with clients and developers for the long term." },
 ];
+
+/** Page order: stands lead, then two wide rows, then two cards. */
+const bySlug = (slug: string) => SERVICES.find((service) => service.slug === slug)!;
+const FEATURE = bySlug("land-and-stand-sales");
+const ROWS = [bySlug("residential-property-sales"), bySlug("commercial-and-industrial-property")];
+const CARDS = [bySlug("property-marketing-and-development-partnerships"), bySlug("real-estate-investment-opportunities")];
+
+function ServicePhoto({ slug, sizes, className }: { slug: string; sizes: string; className?: string }) {
+  const { src, alt, position } = PHOTOS[slug];
+  return (
+    <div className={cn("relative overflow-hidden", className)}>
+      <Image src={src} alt={alt} fill sizes={sizes} className={cn("object-cover", position)} />
+    </div>
+  );
+}
+
+function ServiceText({ service, primary = false }: { service: Service; primary?: boolean }) {
+  const { slug, title, href, action, icon: Icon } = service;
+  const { lead, points } = DETAILS[slug];
+  return (
+    <>
+      <h3 className="flex items-start gap-3 text-balance text-[clamp(1.625rem,2.4vw,2.125rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
+        <Icon className="mt-[0.1em] size-7 shrink-0 text-brand-red" strokeWidth={1.75} aria-hidden />
+        {title}
+      </h3>
+      <p className="mt-4 max-w-lg text-pretty text-base leading-7 text-[#1a1515]/75 sm:text-lg sm:leading-8">{lead}</p>
+      <ul className="mt-6 space-y-3">
+        {points.map((point) => (
+          <li key={point} className="flex items-start gap-3 text-base font-medium leading-6">
+            <Check className="mt-0.5 size-5 shrink-0 text-brand-red" aria-hidden /> {point}
+          </li>
+        ))}
+      </ul>
+      <PillLink href={href} variant={primary ? "red" : "outline"} className="mt-8">
+        {action} <ArrowRight className={cn("size-4", !primary && "text-brand-red")} aria-hidden />
+      </PillLink>
+    </>
+  );
+}
 
 export default function ServicesPage() {
   return (
     <main>
-      <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-28 lg:py-32">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-[28rem] rounded-full border-[52px] border-[#DB1F26]/25" />
-        <div className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[80%] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:px-8">
-          <div>
-            <p className="mb-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-red-on-dark"><span className="h-px w-8 bg-[#DB1F26]" />Amata Services</p>
-            <h1 className="font-display max-w-4xl text-5xl font-semibold leading-[0.94] tracking-[-0.06em] sm:text-7xl lg:text-8xl">Property,<br /><span className="text-white">Thoughtfully Handled.</span></h1>
-            <p className="mt-7 max-w-xl text-base leading-7 text-white/80 sm:text-lg">Your trusted real estate partner in Zimbabwe, connecting people to quality property opportunities for living, business and investment.</p>
-          </div>
-          <div className="border-l border-white/15 pl-6 lg:mb-2 lg:pl-8">
-            <p className="text-sm font-semibold text-white">Connecting You to Prime Property Opportunities</p>
-            <p className="mt-3 text-sm leading-6 text-white/70">Professional service and transparent information for buyers, investors, sellers, and development partners.</p>
-            <Link href="/contact" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#DB1F26] transition hover:text-white">Share Your Brief <ArrowRight className="size-4" /></Link>
-          </div>
+      <section className="bg-ink py-12 text-white sm:py-16">
+        <div className={CONTAINER}>
+          <Heading as="h1" dark title="Property, Thoughtfully Handled.">
+            Your trusted real estate partner in Zimbabwe, connecting people to quality property opportunities for living, business and investment.
+          </Heading>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:py-28 lg:px-8">
-        <SectionTitle serif eyebrow="Our Specialisation" title="Five Ways We Connect You to Property Opportunity.">
-          We work with clients and development partners to make property opportunities easier to understand, find, and act on.
-        </SectionTitle>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {services.map(({ slug, number, icon: Icon, title, kicker, description, href, action }) => (
-            <article key={slug} id={slug} className="scroll-reveal group card-surface card-interactive relative scroll-mt-32 p-7 sm:p-9">
-              <div className="flex items-start justify-between gap-4"><span className="text-[11px] font-semibold tracking-[0.2em] text-brand-red">{number}</span><span className="grid size-11 place-items-center rounded-xl bg-brand-red/10 text-brand-red"><Icon className="size-5" /></span></div>
-              <p className="mt-12 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{kicker}</p>
-              <h2 className="font-display mt-3 text-3xl font-semibold tracking-[-0.04em]">{title}</h2>
-              <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">{description}</p>
-              <Link href={href} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-red">{action}<ArrowRight className="size-4 transition group-hover:translate-x-1" /></Link>
+      <section className="py-16 sm:py-24">
+        <div className={CONTAINER}>
+          <Heading title="Five Ways We Connect You to Property Opportunity.">
+            We work with clients and development partners to make property opportunities easier to understand, find, and act on.
+          </Heading>
+        </div>
+
+        {/* Lead service: photo runs to the right edge, with the text panel over its quiet side. */}
+        <article id={FEATURE.slug} className="relative mt-12 scroll-mt-24 sm:mt-16 lg:flex lg:min-h-[640px] lg:items-center">
+          <ServicePhoto
+            slug={FEATURE.slug}
+            sizes="(min-width: 1024px) 75vw, 100vw"
+            className="aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:left-1/4 lg:right-0 lg:aspect-auto lg:rounded-l-2xl"
+          />
+          <div className={cn(CONTAINER, "relative")}>
+            <div className="relative -mt-10 rounded-2xl bg-white p-6 shadow-xl shadow-black/10 sm:p-9 lg:mt-0 lg:w-[28rem]">
+              <ServiceText service={FEATURE} primary />
+            </div>
+          </div>
+        </article>
+
+        {/* Two wide rows: each photo runs to its own edge of the screen. */}
+        <div className="mt-16 space-y-16 sm:mt-24 sm:space-y-24">
+          {ROWS.map((service, index) => {
+            const photoRight = index % 2 === 1;
+            return (
+              <article
+                key={service.slug}
+                id={service.slug}
+                className={cn("grid scroll-mt-24 gap-8 lg:items-center lg:gap-16", photoRight ? "lg:grid-cols-[2fr_3fr]" : "lg:grid-cols-[3fr_2fr]")}
+              >
+                <ServicePhoto
+                  slug={service.slug}
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  className={cn("aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-[560px]", photoRight ? "lg:order-2 lg:rounded-l-2xl" : "lg:rounded-r-2xl")}
+                />
+                <div className={photoRight ? BLEED_TEXT_LEFT : BLEED_TEXT_RIGHT}>
+                  <ServiceText service={service} />
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mx-auto mt-16 grid max-w-7xl gap-16 sm:mt-24 md:grid-cols-2 md:gap-8 md:px-6 lg:gap-12 lg:px-8">
+          {CARDS.map((service) => (
+            <article key={service.slug} id={service.slug} className="scroll-mt-24">
+              <ServicePhoto slug={service.slug} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] md:rounded-2xl" />
+              <div className="px-4 pt-8 sm:px-6 md:px-0">
+                <ServiceText service={service} />
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="border-y bg-white py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-          <div><p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">The Way We Work</p><h2 className="font-display text-4xl font-semibold leading-[1] tracking-[-0.05em] sm:text-6xl">Less Noise.<br />More Direction.</h2></div>
-          <div className="grid gap-0 border-t border-[#1a1515]/15">{support.map((item, index) => <div key={item} className="flex items-center gap-5 border-b border-[#1a1515]/15 py-5"><span className="text-xs font-semibold text-primary">0{index + 1}</span><Check className="size-4 text-primary" /><p className="text-base font-medium text-[#1a1515]">{item}</p></div>)}</div>
+      <section className="border-y bg-white py-16 sm:py-20">
+        <div className={cn(CONTAINER, "grid gap-10 lg:grid-cols-2 lg:gap-16")}>
+          <div>
+            <h2 className="title-2">Less Noise.<br />More Direction.</h2>
+            <p className="mt-4 max-w-md text-pretty text-base leading-7 text-[#1a1515]/75">
+              Whichever service you need, we work through the same five steps, so you always know what comes next.
+            </p>
+            <PillLink href="/contact" className="mt-8">
+              Start a Conversation <ArrowRight className="size-4" aria-hidden />
+            </PillLink>
+          </div>
+          <ol>
+            {support.map(({ title, desc }, index) => {
+              const last = index === support.length - 1;
+              return (
+                <li key={title} className={cn("relative flex gap-5 sm:gap-6", !last && "pb-8")}>
+                  {!last && <span className="absolute bottom-0 left-6 top-12 w-px -translate-x-1/2 bg-brand-red/35" aria-hidden />}
+                  <span
+                    className={cn(
+                      "grid size-12 shrink-0 place-items-center rounded-full border-[1.5px] border-brand-red text-base font-semibold tabular-nums",
+                      last ? "bg-brand-red text-white" : "bg-white text-brand-red",
+                    )}
+                    aria-hidden
+                  >
+                    {index + 1}
+                  </span>
+                  <div className="pt-2.5">
+                    <h3 className="text-xl font-semibold leading-7 tracking-tight">{title}</h3>
+                    <p className="mt-1 text-pretty text-base leading-7 text-[#1a1515]/75">{desc}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#DB1F26] py-20 text-white sm:py-24"><div className="pointer-events-none absolute -right-20 -top-28 size-96 rounded-full border-[48px] border-white/10" /><div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-8 md:flex-row md:items-end md:justify-between"><div><p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">Let&apos;s Connect</p><h2 className="font-display mt-3 max-w-2xl text-4xl font-semibold leading-[0.98] tracking-[-0.05em] sm:text-6xl">Connecting You to Your Next Property Opportunity.</h2></div><Link href="/contact" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-neutral-900">Contact Amata <ArrowRight className="size-4" /></Link></div></section>
+      <section className="relative isolate overflow-hidden bg-brand-red py-16 text-white sm:py-20">
+        <SitePlanPattern fade="left" />
+        <div className={cn(CONTAINER, "flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between")}>
+          <Heading title="Connecting You to Your Next Property Opportunity." />
+          <PillLink href="/contact" variant="ink" className="shrink-0">Contact Amata <ArrowRight className="size-4" /></PillLink>
+        </div>
+      </section>
     </main>
   );
 }

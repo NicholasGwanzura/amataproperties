@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { company, SALES_LINES, waLink } from "@/config";
 import { SERVICES } from "@/lib/services";
+import { CONTAINER } from "@/components/marketing";
 
 const exploreLinks = [
   { href: "/developments", label: "Developments" },
@@ -29,7 +30,7 @@ const socialLinks = [
 ].filter((link) => link.href);
 
 const headingClass = "mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50";
-const linkClass = "text-sm text-white/75 transition hover:text-white focus-visible:text-white focus-visible:outline-none";
+const linkClass = "inline-flex min-h-11 items-center text-sm text-white/75 transition hover:text-white focus-visible:text-white focus-visible:outline-white";
 const iconButtonClass =
   "grid size-11 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#DB1F26] hover:bg-[#DB1F26] hover:text-white";
 
@@ -41,7 +42,7 @@ export function AppFooter() {
       {/* Brand accent line */}
       <div className="h-1 bg-gradient-to-r from-[#DB1F26] via-[#DB1F26]/60 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className={CONTAINER}>
         {/* Quick contact strip */}
         <div className="grid gap-px overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-white/10 sm:grid-cols-3">
           <a href={primaryLine?.href ?? `tel:${company.phone1Tel}`} className="group flex items-center gap-4 bg-ink px-5 py-5 transition hover:bg-white/[0.04]">
@@ -71,7 +72,7 @@ export function AppFooter() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.3fr_0.7fr_1.1fr_1fr] lg:gap-12 lg:py-16">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex" aria-label="Amata Properties home">
-              <Image src="/amata-logo-white.svg" alt="Amata Properties" width={240} height={63} className="h-12 w-auto object-contain" />
+              <Image src="/amata-logo-white.svg" alt="Amata Properties" width={240} height={63} className="-ml-[22px] h-12 w-auto object-contain" />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-6 text-white/70">
               Your trusted real estate partner in Zimbabwe, connecting people to quality property for living, business and investment.
@@ -89,7 +90,7 @@ export function AppFooter() {
 
           <nav aria-label="Footer" className="col-span-1">
             <p className={headingClass}>Explore</p>
-            <ul className="space-y-3">
+            <ul>
               {exploreLinks.map(({ href, label }) => (
                 <li key={href}><Link href={href} className={linkClass}>{label}</Link></li>
               ))}
@@ -98,7 +99,7 @@ export function AppFooter() {
 
           <nav aria-label="Services" className="col-span-1">
             <p className={headingClass}>What We Do</p>
-            <ul className="space-y-3">
+            <ul>
               {serviceLinks.map(({ href, label }) => (
                 <li key={href}><Link href={href} className={linkClass}>{label}</Link></li>
               ))}
@@ -111,14 +112,14 @@ export function AppFooter() {
               <MapPin className="mt-1 size-4 shrink-0 text-[#DB1F26]" aria-hidden />
               <span>
                 {company.address}
-                <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-brand-red-on-dark group-hover:text-white">Get Directions <ArrowUpRight className="size-3" aria-hidden /></span>
+                <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-white">Get Directions <ArrowUpRight className="size-3" aria-hidden /></span>
               </span>
             </a>
             <div className="mt-5 flex items-start gap-3">
               <Phone className="mt-1 size-4 shrink-0 text-[#DB1F26]" aria-hidden />
-              <div className="space-y-1">
+              <div className="flex flex-col items-start">
                 {[primaryLine, secondaryLine].filter(Boolean).map((line) => (
-                  <a key={line!.number} href={line!.href} className={`block ${linkClass}`}>{line!.number}</a>
+                  <a key={line!.number} href={line!.href} className={linkClass}>{line!.number}</a>
                 ))}
               </div>
             </div>
@@ -128,16 +129,16 @@ export function AppFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-white/10 pb-24 pt-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between md:pb-6 md:pr-24">
           <p>© {new Date().getFullYear()} {company.name} {company.legalSuffix}. All rights reserved.</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap gap-x-5">
             {legalLinks.map(({ href, label }) => (
-              <li key={href}><Link href={href} className="transition hover:text-white">{label}</Link></li>
+              <li key={href}><Link href={href} className="inline-flex min-h-11 min-w-11 items-center transition hover:text-white focus-visible:outline-white">{label}</Link></li>
             ))}
           </ul>
           <a
             href="https://spiritusglobal.tech"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-2 pr-3.5 text-white/60 transition hover:border-[#DB1F26]/60 hover:bg-[#DB1F26]/10 hover:text-white"
+            className="group inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-2 pr-3.5 text-white/60 transition hover:border-[#DB1F26]/60 hover:bg-[#DB1F26]/10 hover:text-white"
           >
             <span className="size-1.5 rounded-full bg-[#DB1F26]" aria-hidden />
             Developed &amp; Maintained by <span className="font-semibold text-white/85 group-hover:text-white">Spiritus Systems</span>

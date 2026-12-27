@@ -8,6 +8,8 @@ import { useState, useEffect } from "react";
 import { company } from "@/config";
 import { SITE } from "@/lib/site-config";
 import { getOpenJobs } from "@/lib/careers";
+import { CONTAINER, pill } from "@/components/marketing";
+import { cn } from "@/lib/utils";
 
 const dashboardProfiles: Record<string, { name: string; role: string }> = {
   "/sysadmin": { name: "System Admin", role: "Sys Admin" },
@@ -19,7 +21,7 @@ const dashboardProfiles: Record<string, { name: string; role: string }> = {
 };
 
 const navLinks = [
-  { href: "/developments", label: "Properties" },
+  { href: "/developments", label: "Developments" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
@@ -94,29 +96,32 @@ export function AppHeader() {
   const hiring = getOpenJobs().length > 0;
 
   return (
-    <header
-      className={`sticky top-0 z-40 border-b border-border/60 transition-all duration-300 ${
-        scrolled
-          ? "bg-white shadow-[0_1px_24px_rgba(0,0,0,0.12)]"
-          : "bg-white shadow-sm"
-      }`}
-    >
-      {/* Announcement bar */}
+    <>
+      {/* Announcement bar: sits outside the sticky header so it scrolls away */}
       {!displayProfile && !isAuthPage && (
-        <div className="border-b border-border/40 bg-ink px-4 py-2 text-center text-[11px] font-medium tracking-wide text-white">
-          <span className="mr-2 inline-block size-1.5 rounded-full bg-[#DB1F26] align-middle" />
-          {hiring ? "We're Hiring: Property Negotiator." : `${company.tagline}.`}{" "}
-          <Link href={hiring ? "/careers" : "/developments"} className="font-semibold text-white underline decoration-[#DB1F26] decoration-2 underline-offset-4 hover:decoration-white">
+        <div className="flex items-center justify-center gap-2 bg-ink px-4 text-xs font-medium tracking-wide text-white">
+          <span className="size-1.5 shrink-0 rounded-full bg-brand-red" aria-hidden />
+          <span className="truncate">
+            <span className="sm:hidden">{hiring ? "We're Hiring" : company.name}</span>
+            <span className="hidden sm:inline">{hiring ? "We're Hiring: Property Negotiator." : `${company.tagline}.`}</span>
+          </span>
+          <Link href={hiring ? "/careers" : "/developments"} className="inline-flex min-h-11 shrink-0 items-center font-semibold text-white underline decoration-brand-red decoration-2 underline-offset-4 hover:decoration-white focus-visible:outline-white">
             {hiring ? "Apply Now" : "View Developments"}
           </Link>
         </div>
       )}
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        {/* Amata wordmark */}
-        <Link href="/" className="group flex min-w-0 items-center">
-          <Image src="/amata-logo.svg" alt="Amata Properties" width={320} height={84} className="h-14 w-auto object-contain" priority />
-        </Link>
+      <header
+        className={cn(
+          "sticky top-0 z-40 border-b border-border/60 bg-white transition-shadow duration-300",
+          scrolled ? "shadow-[0_1px_24px_rgba(0,0,0,0.12)]" : "shadow-sm",
+        )}
+      >
+        <div className={cn(CONTAINER, "flex items-center justify-between gap-4", displayProfile ? "py-3" : "h-16 lg:h-[72px]")}>
+          {/* Amata wordmark */}
+          <Link href="/" className="group flex min-h-11 min-w-0 items-center">
+            <Image src="/amata-logo.svg" alt="Amata Properties" width={320} height={84} className={cn("w-auto object-contain", displayProfile ? "h-14" : "-ml-[22px] h-12 lg:-ml-[25px] lg:h-14")} priority />
+          </Link>
 
         {/* Dashboard mode */}
         {displayProfile ? (
@@ -148,44 +153,37 @@ export function AppHeader() {
         ) : (
           <>
             {/* Desktop nav */}
-            <nav className="hidden items-center gap-0.5 md:flex">
+            <nav className="hidden items-center gap-1 lg:flex">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`group relative rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-muted/70 hover:text-foreground ${isActive(link.href) ? "text-foreground" : "text-muted-foreground"}`}
+                  className={`group relative inline-flex h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:text-ink xl:px-4 ${isActive(link.href) ? "text-ink" : "text-muted-foreground"}`}
                 >
                   {link.label}
-                  <span className={`absolute bottom-0 left-4 right-4 h-[2px] origin-left rounded-full bg-primary transition-transform duration-200 group-hover:scale-x-100 ${isActive(link.href) ? "scale-x-100" : "scale-x-0"}`} />
+                  <span className={`absolute bottom-1 left-3 right-3 h-[2px] origin-left rounded-full bg-brand-red transition-transform duration-200 group-hover:scale-x-100 xl:left-4 xl:right-4 ${isActive(link.href) ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
               ))}
 
-              <span className="mx-3 h-5 w-px bg-border" />
+              <span className="mx-3 hidden h-5 w-px bg-border xl:block" />
 
               {/* Phone */}
               <a
                 href={`tel:${SITE.phone1Tel}`}
-                className="hidden items-center gap-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground lg:flex"
+                className="hidden h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground transition hover:text-ink xl:flex"
               >
-                <Phone className="size-3.5 text-primary" />
+                <Phone className="size-3.5 text-brand-red" aria-hidden />
                 {SITE.phone1}
               </a>
 
-              <span className="mx-3 hidden h-5 w-px bg-border lg:block" />
+              <span className="mx-3 h-5 w-px bg-border" />
 
-              <Link
-                href="/login"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border/80 bg-background px-4 text-sm font-semibold text-foreground shadow-sm transition hover:bg-muted hover:shadow-md"
-              >
-                <LogIn className="size-4 text-primary" />
+              <Link href="/login" className="inline-flex h-11 items-center px-2 text-sm font-semibold text-ink underline-offset-4 hover:underline">
                 Log In
               </Link>
 
-              <Link
-                href="/developments"
-                className="ml-2 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition hover:-translate-y-px hover:shadow-lg hover:shadow-primary/30"
-              >
+              <Link href="/developments" className={pill("red", "ml-2 h-11 px-5")}>
                 Reserve a Stand
               </Link>
             </nav>
@@ -193,60 +191,56 @@ export function AppHeader() {
             {/* Mobile toggle */}
             <button
               type="button"
-              className="inline-flex size-9 items-center justify-center rounded-lg border border-border/60 bg-background text-muted-foreground transition hover:bg-muted md:hidden"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-white text-ink transition hover:bg-muted lg:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
             >
-              {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+              {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </>
         )}
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && !displayProfile && (
-        <div id="mobile-menu" className="border-t border-border/60 bg-background/98 px-4 pb-5 pt-3 md:hidden">
-          <nav className="flex flex-col gap-0.5">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={`rounded-lg px-3 py-2.5 text-sm font-medium transition hover:bg-muted hover:text-foreground ${isActive(link.href) ? "bg-muted text-foreground" : "text-muted-foreground"}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-border/40 pt-4">
-            <Link
-              href="/developments"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-sm"
-            >
-              Reserve a Stand
-            </Link>
-            <a
-              href={`tel:${SITE.phone1Tel}`}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-background py-2.5 text-sm font-semibold text-foreground"
-            >
-              <Phone className="size-4 text-primary" />
-              Call Us
-            </a>
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className="col-span-2 inline-flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"
-            >
-              <LogIn className="size-4 text-primary" />
-              Log In
-            </Link>
-          </div>
         </div>
-      )}
-    </header>
+
+        {/* Mobile menu */}
+        {mobileOpen && !displayProfile && (
+          <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border/60 bg-white pb-6 lg:hidden">
+            <div className={CONTAINER}>
+              <nav className="flex flex-col divide-y divide-border border-b border-border">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`flex min-h-12 items-center text-lg font-medium ${isActive(link.href) ? "text-brand-red" : "text-ink"}`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <Link href="/developments" onClick={() => setMobileOpen(false)} className={pill("red", "px-3")}>
+                  Reserve a Stand
+                </Link>
+                <a href={`tel:${SITE.phone1Tel}`} className={pill("outline", "px-3")}>
+                  <Phone className="size-4 text-brand-red" aria-hidden />
+                  Call Us
+                </a>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-ink"
+                >
+                  <LogIn className="size-4 text-brand-red" aria-hidden />
+                  Log In
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+    </>
   );
 }

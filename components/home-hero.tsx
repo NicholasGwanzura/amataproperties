@@ -1,103 +1,114 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { company } from "@/config";
+import { Search } from "lucide-react";
+import { CONTAINER, pill } from "@/components/marketing";
+import { parseRange, PRICE_BUCKETS, Select, SIZE_BUCKETS } from "@/components/search-filters";
 import { PROPERTY_HERO_IMAGE } from "@/lib/brand-assets";
-import { SERVICES } from "@/lib/services";
+import { cn, usd } from "@/lib/utils";
 
-export function HomeHero() {
+export type HeroDevelopment = {
+  location: string;
+  fromPrice: number;
+  depositPercent: number;
+  paymentMonths: number;
+  sizes: number[];
+};
+
+const inRange = (value: number, bucket: string) => {
+  const range = parseRange(bucket);
+  return range !== null && value >= range.min && value < range.max;
+};
+
+export function HomeHero({ developments }: { developments: HeroDevelopment[] }) {
+  // Offer only choices that lead to at least one development.
+  const locations = [...new Set(developments.map((d) => d.location))].sort();
+  const prices = PRICE_BUCKETS.filter((b) => developments.some((d) => inRange(d.fromPrice, b.value)));
+  const sizes = SIZE_BUCKETS.filter((b) => developments.some((d) => d.sizes.some((s) => inRange(s, b.value))));
+
+  const priced = developments.map((d) => d.fromPrice).filter((n) => n > 0);
+  const deposits = developments.map((d) => d.depositPercent).filter((n) => n > 0);
+  const months = Math.max(0, ...developments.map((d) => d.paymentMonths));
+  const facts = [
+    priced.length > 0 && { label: "Stands From", value: usd(Math.min(...priced)) },
+    deposits.length > 0 && { label: "Deposits From", value: `${Math.round(Math.min(...deposits))}%` },
+    months > 0 && { label: "Terms Up To", value: `${months} Months` },
+  ].filter((fact) => fact !== false);
+
   return (
     <section aria-labelledby="home-hero-title" className="relative isolate overflow-hidden bg-ink text-white">
       <Image
         src={PROPERTY_HERO_IMAGE}
-        alt="Contemporary home in an Amata residential development, Harare"
+        alt="Modern family home with a landscaped garden and paved driveway"
         fill
         priority
         sizes="100vw"
-        className="-z-10 object-cover object-[70%_center] motion-safe:animate-hero-zoom"
+        className="-z-10 object-cover object-[72%_center] motion-safe:animate-hero-zoom"
       />
-      {/* Legibility: solid on the text side, image shows through on the right; extra bottom fade for mobile. */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(13,11,12,.95)_0%,rgba(13,11,12,.82)_42%,rgba(13,11,12,.25)_100%)]" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(13,11,12,.9)_0%,rgba(13,11,12,0)_45%)]" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_20%,rgba(219,31,38,.28),transparent_36%)]" />
+      {/* Ink only behind the text: an even wash on phones, the left side on desktop. */}
+      <div className="absolute inset-0 -z-10 bg-ink/65 lg:hidden" />
+      <div className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(13,11,12,.86)_0%,rgba(13,11,12,.68)_35%,rgba(13,11,12,0)_72%)] lg:block" />
 
-      <div className="mx-auto flex min-h-[min(780px,calc(100svh-7.5rem))] max-w-7xl flex-col justify-between gap-10 px-4 pb-6 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
-          <div className="max-w-3xl animate-fade-in">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] backdrop-blur-md">
-              <MapPin className="size-3.5 text-[#DB1F26]" aria-hidden />
-              Harare · Zimbabwe
-            </p>
-
-            <h1 id="home-hero-title" className="mt-7">
-              <span className="block font-sans text-sm font-semibold uppercase tracking-[0.18em] text-brand-red-on-dark">
+      <div className={cn(CONTAINER, "flex flex-col gap-7 pb-6 pt-8 sm:gap-10 sm:pb-8 sm:pt-16 lg:min-h-[min(820px,calc(100svh-7.5rem))] lg:gap-8 lg:pb-8 lg:pt-8")}>
+        <div className="flex flex-1 items-center">
+          <div className="max-w-2xl animate-fade-in">
+            <h1 id="home-hero-title">
+              <span className="block text-base font-medium text-white/85">
                 Residential Stands for Sale in Harare &amp; Across Zimbabwe
               </span>
-              <span className="mt-4 block font-display text-[clamp(2.75rem,9vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
+              <span className="mt-4 block text-balance text-[clamp(2.75rem,6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
                 Find Your Next Place to Build.
               </span>
             </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
-              Stands in established and emerging developments, with clear information on pricing and payment structures, and a team alongside you from first conversation to completion.
+            <p className="mt-5 max-w-lg text-pretty text-base leading-7 text-white/85 sm:text-lg">
+              Clear pricing, clear payment terms, and a team alongside you from first conversation to completion.
             </p>
 
-            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-              <Link
-                href="/developments"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#DB1F26] px-6 text-sm font-semibold text-white shadow-xl shadow-black/30 transition hover:-translate-y-0.5 hover:bg-[#c41b22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                Explore Developments <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                Speak to Amata
-              </Link>
-            </div>
+            {facts.length > 0 && (
+              <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-4 sm:mt-8 sm:gap-x-10">
+                {facts.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt className="text-sm text-white/80">{label}</dt>
+                    <dd className="mt-0.5 text-lg font-semibold tabular-nums tracking-tight sm:text-2xl">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
-
-          <nav aria-label="How Amata can help" className="hidden rounded-3xl border border-white/15 bg-ink/30 p-3 shadow-2xl backdrop-blur-xl lg:block">
-            <p className="px-3 pb-3 pt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">How We Can Help</p>
-            <ul className="space-y-1">
-              {SERVICES.map(({ slug, title, short, icon: Icon }) => (
-                <li key={slug}>
-                  <Link
-                    href={`/services#${slug}`}
-                    className="group flex items-center gap-3 rounded-2xl p-3 text-white/85 transition hover:bg-[#DB1F26] hover:text-white focus-visible:bg-[#DB1F26] focus-visible:outline-none"
-                  >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 transition group-hover:bg-white/15">
-                      <Icon className="size-4" aria-hidden />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold leading-snug">{title}</span>
-                      <span className="mt-0.5 block truncate text-xs text-white/55 group-hover:text-white/90">{short}</span>
-                    </span>
-                    <ArrowUpRight className="size-4 shrink-0 opacity-0 transition group-hover:opacity-100" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
 
-        <ul className="grid gap-3 border-t border-white/15 pt-5 text-sm text-white/75 sm:grid-cols-3">
-          <li className="flex items-center gap-2.5">
-            <MapPin className="size-4 shrink-0 text-[#DB1F26]" aria-hidden />
-            The LookOut Estate, 50 Greendale Avenue, Harare
-          </li>
-          <li>
-            <a href={`tel:${company.phone1Tel}`} className="inline-flex min-h-11 items-center gap-2.5 transition hover:text-white">
-              <Phone className="size-4 shrink-0 text-[#DB1F26]" aria-hidden />
-              Call {company.phone1}
-            </a>
-          </li>
-          <li className="hidden items-center gap-2.5 sm:flex">
-            <ShieldCheck className="size-4 shrink-0 text-[#DB1F26]" aria-hidden />
-            Guidance from Enquiry to Completion
-          </li>
-        </ul>
+        {/* Plain GET form: the Developments page reads the same parameters. */}
+        <form
+          id="hero-search"
+          action="/developments"
+          method="get"
+          role="search"
+          aria-label="Find a stand"
+          className="grid grid-cols-2 items-end gap-3 rounded-2xl bg-white p-4 text-ink shadow-2xl shadow-black/30 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:gap-4"
+        >
+          <label className="col-span-2 block text-sm font-semibold lg:col-span-1">
+            <span className="mb-1.5 block">Location</span>
+            <Select name="location" defaultValue="">
+              <option value="">All Locations</option>
+              {locations.map((location) => <option key={location} value={location}>{location}</option>)}
+            </Select>
+          </label>
+          <label className="block min-w-0 text-sm font-semibold">
+            <span className="mb-1.5 block">Price</span>
+            <Select name="price" defaultValue="">
+              <option value="">Any Price</option>
+              {prices.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
+            </Select>
+          </label>
+          <label className="block min-w-0 text-sm font-semibold">
+            <span className="mb-1.5 block">Size</span>
+            <Select name="size" defaultValue="">
+              <option value="">Any Size</option>
+              {sizes.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
+            </Select>
+          </label>
+          <button type="submit" className={pill("red", "col-span-2 px-8 lg:col-span-1")}>
+            <Search className="size-4" aria-hidden /> Find a Stand
+          </button>
+        </form>
       </div>
     </section>
   );

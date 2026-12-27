@@ -1,16 +1,8 @@
-import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
+import { Albert_Sans } from "next/font/google";
 
-export const fontBody = Instrument_Sans({
+/** One family for the whole site: headings and body. */
+export const fontBody = Albert_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-body",
-});
-
-export const fontHeading = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["600"],
-  display: "swap",
-  variable: "--font-heading",
-  fallback: ["Georgia", "serif"],
 });

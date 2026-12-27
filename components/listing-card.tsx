@@ -4,9 +4,10 @@ import { toTitleCase } from "@/lib/title-case";
 import { listingFromPrice, listingSizeRange, type Listing } from "@/lib/listings";
 import { PropertyCard } from "@/components/property-card";
 
-export function ListingCard({ listing }: { listing: Listing }) {
+export function ListingCard({ listing, priority }: { listing: Listing; priority?: boolean }) {
   return (
     <PropertyCard
+      priority={priority}
       href={`/developments/${listing.slug}`}
       name={toTitleCase(listing.name)}
       image={listing.heroImage}

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ClipboardCheck, GraduationCap, Mail, MapPin, Clock, CalendarDays, ExternalLink, Briefcase } from "lucide-react";
+import { Mail, MapPin, Clock, CalendarDays, ExternalLink } from "lucide-react";
 import { appUrl, company } from "@/config";
-import { SectionHead, IconTile } from "@/components/detail-ui";
+import { SectionHead } from "@/components/detail-ui";
+import { CONTAINER, Heading, pill } from "@/components/marketing";
 import { formatDeadline, getOpenJobs, type Job } from "@/lib/careers";
+import { cn } from "@/lib/utils";
 
 export const revalidate = 86400;
 
@@ -63,14 +65,14 @@ function JobSection({ job }: { job: Job }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jobJsonLd(job)).replace(/</g, "\\u003c") }}
       />
       <div>
-        <SectionHead eyebrow="Open Role" title={job.title}>{job.summary}</SectionHead>
+        <SectionHead title={job.title}>{job.summary}</SectionHead>
         <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
           {[
             { icon: Clock, label: EMPLOYMENT_LABEL[job.employmentType] },
             { icon: MapPin, label: job.location },
             { icon: CalendarDays, label: `Apply by ${deadline}` },
           ].map(({ icon: Icon, label }) => (
-            <li key={label} className="inline-flex items-center gap-1.5 rounded-full bg-[#f7f3f1] px-3 py-1.5 text-[#1a1515]">
+            <li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-[#1a1515]/15 bg-white px-3 py-1.5 text-[#1a1515]">
               <Icon className="size-4 text-brand-red" aria-hidden />
               {label}
             </li>
@@ -79,10 +81,7 @@ function JobSection({ job }: { job: Job }) {
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="card-surface p-6">
-            <div className="flex items-center gap-3">
-              <IconTile><ClipboardCheck className="size-5" aria-hidden /></IconTile>
-              <h3 className="font-display text-2xl font-semibold">Key Responsibilities</h3>
-            </div>
+            <h3 className="title-3">Key Responsibilities</h3>
             <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-[#1a1515]/80">
               {job.responsibilities.map((r) => (
                 <li key={r} className="flex gap-3">
@@ -93,10 +92,7 @@ function JobSection({ job }: { job: Job }) {
             </ul>
           </div>
           <div className="card-surface p-6">
-            <div className="flex items-center gap-3">
-              <IconTile><GraduationCap className="size-5" aria-hidden /></IconTile>
-              <h3 className="font-display text-2xl font-semibold">Qualifications &amp; Requirements</h3>
-            </div>
+            <h3 className="title-3">Qualifications &amp; Requirements</h3>
             <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-[#1a1515]/80">
               {job.requirements.map((r) => (
                 <li key={r.text} className="flex gap-3">
@@ -108,13 +104,13 @@ function JobSection({ job }: { job: Job }) {
           </div>
         </div>
 
-        <div className="mt-8 rounded-2xl bg-ink p-7 text-white shadow-xl shadow-black/10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red-on-dark">How to Apply</p>
-          <p className="mt-2 text-lg font-semibold">Send your CV to {job.applyEmail}</p>
+        <div className="mt-8 rounded-2xl bg-ink p-7 text-white">
+          <p className="text-sm font-semibold text-white">How to Apply</p>
+          <p className="mt-2 text-lg font-semibold [overflow-wrap:anywhere]">Send your CV to {job.applyEmail}</p>
           <p className="mt-1 text-sm text-white/80">Applications close on {deadline}.</p>
           <a
             href={mailto}
-            className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand-red px-5 text-sm font-semibold text-white transition hover:opacity-90"
+            className={pill("red", "mt-5 focus-visible:outline-white")}
           >
             <Mail className="size-4" aria-hidden /> Email Your CV
           </a>
@@ -137,7 +133,7 @@ function JobSection({ job }: { job: Job }) {
           href={job.poster}
           target="_blank"
           rel="noopener noreferrer"
-          className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-2 text-sm font-semibold text-brand-red hover:underline"
+          className="mx-auto mt-3 flex min-h-11 max-w-sm items-center justify-center gap-2 text-sm font-semibold text-brand-red hover:underline"
         >
           View Full Poster <ExternalLink className="size-4" aria-hidden />
         </a>
@@ -150,25 +146,20 @@ export default function CareersPage() {
   const jobs = getOpenJobs();
   return (
     <main>
-      <section className="bg-ink text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
-          <p className="mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red-on-dark">
-            <span className="h-px w-7 bg-brand-red-on-dark" />Careers at Amata
-          </p>
-          <h1 className="font-display max-w-3xl text-4xl font-semibold leading-[1.03] tracking-tight sm:text-6xl">Build Your Career in Property</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80">
+      <section className="bg-ink py-12 text-white sm:py-16">
+        <div className={CONTAINER}>
+          <Heading as="h1" dark title="Build Your Career in Property">
             Work with a growing Zimbabwean real estate team that connects clients to prime property opportunities.
-          </p>
+          </Heading>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:py-16">
+      <div className={cn(CONTAINER, "space-y-16 py-14 sm:py-16")}>
         {jobs.length > 0 ? (
           jobs.map((job) => <JobSection key={job.slug} job={job} />)
         ) : (
           <section className="card-surface mx-auto max-w-2xl p-10 text-center">
-            <span className="mx-auto mb-4 block w-fit"><IconTile><Briefcase className="size-5" aria-hidden /></IconTile></span>
-            <h2 className="font-display text-3xl font-semibold">No Open Roles Right Now</h2>
+            <h2 className="title-3">No Open Roles Right Now</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[#1a1515]/75">
               We have no vacancies at the moment. You are welcome to send your CV to{" "}
               <a href={`mailto:${company.email}`} className="font-semibold text-brand-red hover:underline">{company.email}</a>{" "}

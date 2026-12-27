@@ -1,7 +1,6 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MapPin, SearchX } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -20,12 +19,13 @@ export const metadata: Metadata = {
 import { DevelopmentCard } from "@/components/development-card";
 import { parseRange, SearchFilters, type DevelopmentFilters } from "@/components/search-filters";
 import { SectionHead } from "@/components/detail-ui";
+import { CONTAINER, Heading, PillLink } from "@/components/marketing";
 import { getAllDevelopments } from "@/lib/db/queries/developments";
 import { DevelopmentsMapLoader } from "@/components/developments-map-loader";
 import type { MapPin as MapPinData } from "@/components/developments-map";
 import { ListingCard } from "@/components/listing-card";
 import { LISTINGS, listingFromPrice, type Listing } from "@/lib/listings";
-import { money, usd } from "@/lib/utils";
+import { cn, money, usd } from "@/lib/utils";
 
 type Development = Awaited<ReturnType<typeof getAllDevelopments>>[number];
 
@@ -147,24 +147,19 @@ export default async function DevelopmentsPage({
   ];
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:py-12">
-      <header className="mb-8 max-w-3xl">
-        <p className="mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-red">
-          <span className="h-px w-7 bg-brand-red" />
-          Property Opportunities
-        </p>
-        <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">Find the Right Place for What Comes Next</h1>
-        <p className="mt-3 text-base leading-7 text-[#1a1515]/75">
+    <main className={cn(CONTAINER, "py-5 sm:py-10")}>
+      <header className="mb-4 sm:mb-8">
+        <Heading as="h1" title="Find the Right Place for What Comes Next">
           Browse available opportunities with clear information, local context, and a team ready to help.
-        </p>
+        </Heading>
       </header>
 
-      <div className="card-surface mb-6 p-3">
+      <div className="card-surface mb-3 p-3 sm:mb-6">
         <SearchFilters values={filters} locations={locations} terms={terms} />
       </div>
 
       {totalResults > 0 && (
-        <p className="mb-5 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+        <p className="mb-3 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
           <MapPin className="size-3.5 text-brand-red" />
           {totalResults} Development{totalResults !== 1 ? "s" : ""}
           {availableStands > 0 ? ` · ${availableStands} Stand${availableStands !== 1 ? "s" : ""} Available` : ""}
@@ -172,19 +167,19 @@ export default async function DevelopmentsPage({
       )}
 
       {totalResults === 0 ? (
-        <div className="card-surface flex flex-col items-center justify-center border-dashed py-24 text-center">
+        <div className="card-surface flex flex-col items-center justify-center border-dashed px-4 py-16 text-center">
           <SearchX className="mb-4 size-10 text-muted-foreground/40" />
           <p className="text-lg font-semibold">No Developments Match Those Filters</p>
           <p className="mt-1 text-sm text-muted-foreground">Try widening your search, or tell us what you need and we&apos;ll look for you.</p>
-          <div className="mt-6 flex gap-4 text-sm font-semibold">
-            <Link href="/developments" className="text-brand-red underline-offset-4 hover:underline">Clear Filters</Link>
-            <Link href="/contact" className="text-foreground underline-offset-4 hover:underline">Contact Amata</Link>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <PillLink href="/developments">Clear Filters</PillLink>
+            <PillLink href="/contact" variant="outline">Contact Amata</PillLink>
           </div>
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {listingResults.map((listing) => (
-            <ListingCard key={listing.slug} listing={listing} />
+          {listingResults.map((listing, i) => (
+            <ListingCard key={listing.slug} listing={listing} priority={i === 0} />
           ))}
           {results.map((development) => (
             <DevelopmentCard key={development.id} development={development} />
@@ -194,7 +189,7 @@ export default async function DevelopmentsPage({
 
       {pins.length > 0 && (
         <section className="mt-14 border-t border-[#1a1515]/10 pt-12 sm:mt-16 sm:pt-14">
-          <SectionHead eyebrow="Map" title="Find Our Developments">
+          <SectionHead title="Find Our Developments">
             See where each development sits in Harare, then open a pin for pricing and details.
           </SectionHead>
           <div className="card-surface mt-6 overflow-hidden">

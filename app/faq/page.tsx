@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { SectionTitle } from "@/components/ui";
+import { CONTAINER, Heading } from "@/components/marketing";
 import { company } from "@/config";
+import { cn } from "@/lib/utils";
 import { FaqItem } from "./_faq-item";
 
 export const metadata: Metadata = {
@@ -52,28 +53,26 @@ const faqJsonLd = {
 
 export default function FaqPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-16">
+    <main className={cn(CONTAINER, "max-w-4xl py-12 sm:py-16")}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
-      <SectionTitle serif as="h1" eyebrow="Amata Help Desk" title="Frequently Asked Questions">
+      <Heading as="h1" title="Frequently Asked Questions">
         Clear answers about homes, land and stands, commercial property, investment and working with Amata.
-      </SectionTitle>
+      </Heading>
 
       <div className="mt-12 space-y-10">
         {FAQS.map(({ category, items }) => (
           <section key={category}>
-            <h2 className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary"><span className="h-px w-6 bg-primary" />{category}</h2>
-            <div className="scroll-reveal card-surface">
-              <div className="px-5">
-                {items.map((item) => (
-                  <FaqItem key={item.q} {...item} />
-                ))}
-              </div>
+            <h2 className="title-3 mb-4">{category}</h2>
+            <div className="border-t border-[#1a1515]/15">
+              {items.map((item) => (
+                <FaqItem key={item.q} {...item} />
+              ))}
             </div>
           </section>
         ))}
       </div>
 
-      <div className="mt-14 rounded-2xl border border-primary/20 bg-ink p-7 text-white shadow-xl shadow-black/10">
+      <div className="mt-14 rounded-2xl bg-ink p-7 text-white">
         <p className="font-semibold">Still Have Questions?</p>
         <p className="mt-1 text-sm text-white/80">
           Contact our sales team at{" "}

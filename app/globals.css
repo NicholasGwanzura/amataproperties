@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @keyframes card-reveal {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0.4; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -12,7 +12,7 @@
   .scroll-reveal {
     animation: card-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% entry 45%;
   }
 }
 
@@ -166,13 +166,24 @@ h4 {
   line-height: 1.15;
 }
 
-/* Display headings — Cormorant Garamond serif, public marketing pages only */
+/* Display headings — public marketing pages only */
 h1.display,
 .display-title {
-  font-family: var(--font-heading), Georgia, serif;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: -0.035em;
 }
+
+/* Public-site heading scale: three sizes, one rhythm. */
+.title-1,
+.title-2,
+.title-3 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.title-1 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1.04; }
+.title-2 { font-size: clamp(1.875rem, 3.4vw, 2.875rem); line-height: 1.1; }
+.title-3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -0.025em; }
 
 button,
 input,

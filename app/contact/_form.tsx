@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
+import { pill } from "@/components/marketing";
 import { company } from "@/config";
-import { SALES_LINES, waLink } from "@/lib/site-config";
+import { waLink } from "@/lib/site-config";
 
 export function ContactForm() {
   const [form, setForm] = useState({
@@ -63,75 +64,11 @@ export function ContactForm() {
   }
 
   return (
-    <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
-      {/* Left — why contact us */}
-      <div>
-        <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-          Send an Enquiry
-        </p>
-        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-[2rem]">
-          Tell Us What You&apos;re Looking For
-        </h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          Fill in the form and your message goes straight to our sales team. You can also
-          continue the conversation on WhatsApp.
-        </p>
-
-        <div className="mt-10 space-y-6">
-          <div className="flex items-start gap-4">
-            <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
-              <MessageCircle className="size-5" />
-            </span>
-            <div>
-              <p className="font-semibold">Instant WhatsApp Response</p>
-              <p className="mt-0.5 text-sm text-muted-foreground">
-                Message us on WhatsApp for a quick answer. Agents typically reply within
-                minutes during office hours.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Phone className="size-5" />
-            </span>
-            <div>
-              <p className="font-semibold">Prefer to Call?</p>
-              <p className="mt-0.5 text-sm text-muted-foreground">
-                Direct lines to our sales team, with no call centres.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {SALES_LINES.map(({ number, href }) => (
-                  <a
-                    key={number}
-                    href={href}
-                    className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold transition hover:border-primary/50 hover:text-primary"
-                  >
-                    {number}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Direct WhatsApp button */}
-        <a
-          href={waLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-2.5 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-lg"
-        >
-          <MessageCircle className="size-4" />
-          Chat Directly on WhatsApp
-        </a>
-      </div>
-
-      {/* Right — form */}
+    <>
       {status === "success" ? (
-        <div className="rounded-2xl border bg-card p-7 shadow-sm" role="status">
+        <div className="rounded-2xl border bg-card p-5 sm:p-7" role="status">
           <h3 className="text-xl font-semibold tracking-tight">
-            Thanks, {form.name} — We&apos;ll Be in Touch Shortly.
+            Thanks, {form.name}. We&apos;ll Be in Touch Shortly.
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">
             Your enquiry has been sent to our sales team. Need a faster answer?
@@ -141,14 +78,14 @@ export function ContactForm() {
               href={waLink(whatsAppText())}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-background px-5 py-3 text-sm font-semibold transition hover:border-emerald-600/50 hover:text-emerald-700"
+              className={pill("red", "bg-emerald-700 hover:bg-emerald-800")}
             >
               <MessageCircle className="size-4" />
               Continue on WhatsApp
             </a>
             <a
               href={`tel:${company.phone1Tel}`}
-              className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-background px-5 py-3 text-sm font-semibold transition hover:border-primary/50 hover:text-primary"
+              className={pill("outline")}
             >
               <Phone className="size-4" />
               {company.phone1}
@@ -158,7 +95,7 @@ export function ContactForm() {
       ) : (
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border bg-card p-7 shadow-sm"
+        className="rounded-2xl border bg-card p-5 sm:p-7"
       >
         <input
           name="website"
@@ -171,7 +108,7 @@ export function ContactForm() {
         />
         <div className="space-y-5">
           <label className="form-label">
-            Your name <span className="text-destructive">*</span>
+            <span>Your name <span className="text-destructive">*</span></span>
             <input
               name="name"
               required
@@ -251,7 +188,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-lg active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+          className={pill("red", "mt-6 w-full")}
         >
           {status === "submitting" ? "Sending…" : "Send Enquiry"}
         </button>
@@ -261,6 +198,6 @@ export function ContactForm() {
         </p>
       </form>
       )}
-    </div>
+    </>
   );
 }

@@ -89,17 +89,17 @@ export const branding = {
   fonts: {
     /** Primary interface font */
     sans: {
-      name: "Instrument Sans",
-      import: "Instrument_Sans",
+      name: "Albert Sans",
+      import: "Albert_Sans",
       weights: "400;500;600",
       variable: "--font-body",
     },
     /** Display / heading font for public pages */
     display: {
-      name: "Cormorant Garamond",
-      import: "Cormorant_Garamond",
+      name: "Albert Sans",
+      import: "Albert_Sans",
       weight: "600",
-      variable: "--font-heading",
+      variable: "--font-body",
     },
   },
 } as const;

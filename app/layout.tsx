@@ -5,7 +5,7 @@ import { ToastProvider } from "@/components/toast";
 import { Analytics } from "@/components/analytics";
 import { WhatsAppBubble } from "@/components/whatsapp-bubble";
 import { app, company } from "@/config";
-import { fontBody, fontHeading } from "./fonts";
+import { fontBody } from "./fonts";
 import "./globals.css";
 
 const DESCRIPTION =
@@ -93,7 +93,7 @@ if ("serviceWorker" in navigator) {
 `;
 
   return (
-    <html lang="en-ZW" className={`${fontBody.variable} ${fontHeading.variable}`}>
+    <html lang="en-ZW" className={fontBody.variable}>
       <body className="font-sans antialiased">
         {/* Register service worker */}
         <script
